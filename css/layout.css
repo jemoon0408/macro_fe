@@ -609,10 +609,25 @@ html.is-menu-lock body {
   white-space: nowrap;
 }
 
-.footer__cta-btn i {
-  font-family: var(--font-en);
-  font-size: 1rem;
-  font-style: normal;
+/* BACK TO TOP (button) : 기본 버튼 모양 제거 */
+.footer__cta-btn {
+  border: 0;
+  font-family: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* 위쪽 화살표 (시안 627:1743 · 19.8 × 20.7) */
+.footer__cta-icon {
+  flex-shrink: 0;
+  width: 19.84px;
+  height: 20.73px;
+  transition: transform .3s ease;
+}
+
+.footer__cta-btn:hover .footer__cta-icon,
+.footer__cta-btn:focus-visible .footer__cta-icon {
+  transform: translateY(-3px);
 }
 
 .footer__bottom {
@@ -734,6 +749,11 @@ html.is-menu-lock body {
     border-radius: 24px;
     font-size: 0.8125rem;
     line-height: 1.5;
+  }
+
+  .footer__cta-icon {
+    width: 16px;
+    height: 16.7px;
   }
 
   .footer__bottom {

@@ -1835,6 +1835,7 @@
 ========================================================= */
 .pd-list {
   padding: 66px 0 88px;
+  scroll-margin-top: var(--header-h, 100px); /* 메인 효능별 카드(#pd-list)로 들어올 때 */
 }
 
 .pd-list .inner {

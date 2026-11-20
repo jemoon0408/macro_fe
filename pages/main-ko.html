@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>마크로케어</title>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../img/favicon/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../img/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/common.css">
 </head>
 
@@ -151,9 +154,28 @@
             <li class="swiper-slide m-core__item">
               <a href="product/mc-salicare.html">
                 <span class="m-core__num">05</span>
-                <strong class="m-core__name">MC-Salicare+</strong>
+                <strong class="m-core__name">MC-Salicare</strong>
                 <span class="m-core__desc">미백 효과 · 항염 효과 · 여드름개선 효과</span>
                 <span class="m-core__img"><img src="../img/main/core-salicare.webp" alt="" loading="lazy" decoding="async"></span>
+                <span class="m-core__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li class="swiper-slide m-core__item">
+              <a href="product/macrocide-ol.html">
+                <span class="m-core__num">06</span>
+                <strong class="m-core__name">Macrocide-OL</strong>
+                <span class="m-core__desc">무취 · 방부 · 다양한 적용범위</span>
+                <span class="m-core__img"><img src="../img/sub/product/list/macrocide-ol.webp" alt="" loading="lazy" decoding="async"></span>
+                <span class="m-core__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <!-- SteviLite : 상세가 Prime · 80G · N 3종이라 식품첨가물 목록의 '스테비아 천연 감미료' 분류로 연결 -->
+            <li class="swiper-slide m-core__item">
+              <a href="product/food.html?cat=스테비아%20천연%20감미료#pd-list">
+                <span class="m-core__num">07</span>
+                <strong class="m-core__name">SteviLite</strong>
+                <span class="m-core__desc">천연감미료 · 설탕 대체 · 효소처리스테비아</span>
+                <span class="m-core__img"><img src="../img/sub/product/list/stevilite.webp" alt="" loading="lazy" decoding="async"></span>
                 <span class="m-core__arrow" aria-hidden="true">↗</span>
               </a>
             </li>
@@ -172,11 +194,11 @@
 
         <div class="m-tech__body" data-reveal style="--d: 1">
           <ul class="m-tech__tabs" role="tablist" aria-label="5대 기술">
-            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-1" aria-controls="m-tech-panel-1" aria-selected="false" tabindex="-1">Bio Technology</button></li>
-            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-2" aria-controls="m-tech-panel-2" aria-selected="true" class="is-active">Natural Extracts</button></li>
-            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-3" aria-controls="m-tech-panel-3" aria-selected="false" tabindex="-1">Chemical Synthesis</button></li>
-            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-4" aria-controls="m-tech-panel-4" aria-selected="false" tabindex="-1">Advanced Delivery System</button></li>
-            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-5" aria-controls="m-tech-panel-5" aria-selected="false" tabindex="-1">Bio Conversion</button></li>
+            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-1" aria-controls="m-tech-panel-1" aria-selected="false" tabindex="-1">고분자 응용 · 발효 기술</button></li>
+            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-2" aria-controls="m-tech-panel-2" aria-selected="true" class="is-active">추출/정제 기술</button></li>
+            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-3" aria-controls="m-tech-panel-3" aria-selected="false" tabindex="-1">유기 · 무기합성</button></li>
+            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-4" aria-controls="m-tech-panel-4" aria-selected="false" tabindex="-1">맞춤형 안정화 기술</button></li>
+            <li role="presentation"><button type="button" role="tab" id="m-tech-tab-5" aria-controls="m-tech-panel-5" aria-selected="false" tabindex="-1">생물전환 기술</button></li>
           </ul>
 
           <!-- 기술 카드 : 선택(hover · 클릭)한 카드가 크게 펼쳐지고, 양옆 카드는 작게 (Natural Extracts 외 이미지는 임시) -->
@@ -189,7 +211,7 @@
                     <strong class="m-tech__name">Bio Technology</strong>
                     <span class="m-tech__desc">천연물 미생물 배양 등을 통한 고분자 응용기술, 액상 발효 기술 등</span>
                   </div>
-                  <a href="tech/biotechnology.html" class="m-tech__btn" tabindex="-1">원료 상세 · TDS<i aria-hidden="true">↗</i></a>
+                  <a href="tech/biotechnology.html" class="m-tech__btn" tabindex="-1">바로가기<i aria-hidden="true">↗</i></a>
                 </li>
                 <li class="m-tech__card is-active" id="m-tech-panel-2" role="tabpanel" aria-labelledby="m-tech-tab-2">
                   <img class="m-tech__img" src="../img/main/tech-natural.webp" alt="" loading="lazy" decoding="async">
@@ -198,7 +220,7 @@
                     <strong class="m-tech__name">Natural Extracts</strong>
                     <span class="m-tech__desc">국내 고유 자생식물 및 해외 다양한 열대식물 등으로부터 추출</span>
                   </div>
-                  <a href="tech/natural-extracts.html" class="m-tech__btn">원료 상세 · TDS<i aria-hidden="true">↗</i></a>
+                  <a href="tech/natural-extracts.html" class="m-tech__btn">바로가기<i aria-hidden="true">↗</i></a>
                 </li>
                 <li class="m-tech__card" id="m-tech-panel-3" role="tabpanel" aria-labelledby="m-tech-tab-3">
                   <img class="m-tech__img" src="../img/main/core-ceramides.webp" alt="" loading="lazy" decoding="async">
@@ -207,7 +229,7 @@
                     <strong class="m-tech__name">Chemical Synthesis</strong>
                     <span class="m-tech__desc">천연 세라마이드와 효능과 안정성이 동등한 유사 세라마이드 및 무기기능 소재</span>
                   </div>
-                  <a href="tech/chemical-synthesis.html" class="m-tech__btn" tabindex="-1">원료 상세 · TDS<i aria-hidden="true">↗</i></a>
+                  <a href="tech/chemical-synthesis.html" class="m-tech__btn" tabindex="-1">바로가기<i aria-hidden="true">↗</i></a>
                 </li>
                 <li class="m-tech__card" id="m-tech-panel-4" role="tabpanel" aria-labelledby="m-tech-tab-4">
                   <img class="m-tech__img" src="../img/main/core-v2g.webp" alt="" loading="lazy" decoding="async">
@@ -216,7 +238,7 @@
                     <strong class="m-tech__name">Advanced Delivery System</strong>
                     <span class="m-tech__desc">물질의 구조, 특성 및 용도에 따라 맞춤형 안정화 기술을 개발</span>
                   </div>
-                  <a href="tech/delivery-system.html" class="m-tech__btn" tabindex="-1">원료 상세 · TDS<i aria-hidden="true">↗</i></a>
+                  <a href="tech/delivery-system.html" class="m-tech__btn" tabindex="-1">바로가기<i aria-hidden="true">↗</i></a>
                 </li>
                 <li class="m-tech__card" id="m-tech-panel-5" role="tabpanel" aria-labelledby="m-tech-tab-5">
                   <img class="m-tech__img" src="../img/main/core-vitagen.webp" alt="" loading="lazy" decoding="async">
@@ -225,7 +247,7 @@
                     <strong class="m-tech__name">Bio Conversion</strong>
                     <span class="m-tech__desc">효소와 미생물 같은 생체 촉매로 원료의 기능성을 높이는 친환경 기술</span>
                   </div>
-                  <a href="tech/bioconversion.html" class="m-tech__btn" tabindex="-1">원료 상세 · TDS<i aria-hidden="true">↗</i></a>
+                  <a href="tech/bioconversion.html" class="m-tech__btn" tabindex="-1">바로가기<i aria-hidden="true">↗</i></a>
                 </li>
             </ul>
           </div>
@@ -244,12 +266,12 @@
         </div>
 
         <ul class="m-effect__list">
-          <li data-reveal style="--d: 1"><a href="product/cosmetic.html" class="m-effect__card" data-bg="../img/main/effect-01.webp"><strong>미백</strong><span>Whitening</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
-          <li data-reveal style="--d: 2"><a href="product/cosmetic.html" class="m-effect__card" data-bg="../img/main/effect-02.webp"><strong>항노화</strong><span>Anti-aging</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
-          <li data-reveal style="--d: 3"><a href="product/cosmetic.html" class="m-effect__card is-active" data-bg="../img/main/effect-03.webp"><strong>보습</strong><span>protective<br>moisturizing</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
-          <li data-reveal style="--d: 1"><a href="product/cosmetic.html" class="m-effect__card" data-bg="../img/main/effect-04.webp"><strong>항염</strong><span>anti inflammation</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
-          <li data-reveal style="--d: 2"><a href="product/cosmetic.html" class="m-effect__card" data-bg="../img/main/effect-05.webp"><strong>안정화</strong><span>stabilization</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
-          <li data-reveal style="--d: 3"><a href="product/cosmetic.html" class="m-effect__card" data-bg="../img/main/effect-06.webp"><strong>방부제</strong><span>Stabilization<br>preservatives</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
+          <li data-reveal style="--d: 1"><a href="product/cosmetic.html?cat=미백#pd-list" class="m-effect__card" data-bg="../img/main/effect-01.webp"><strong>미백</strong><span>Whitening</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
+          <li data-reveal style="--d: 2"><a href="product/cosmetic.html?cat=항노화#pd-list" class="m-effect__card" data-bg="../img/main/effect-02.webp"><strong>항노화</strong><span>Anti-aging</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
+          <li data-reveal style="--d: 3"><a href="product/cosmetic.html?cat=보습#pd-list" class="m-effect__card is-active" data-bg="../img/main/effect-03.webp"><strong>보습</strong><span>protective<br>moisturizing</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
+          <li data-reveal style="--d: 1"><a href="product/cosmetic.html?cat=항염효과#pd-list" class="m-effect__card" data-bg="../img/main/effect-04.webp"><strong>항염효과</strong><span>anti inflammation</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
+          <li data-reveal style="--d: 2"><a href="product/cosmetic.html?cat=안정화기술#pd-list" class="m-effect__card" data-bg="../img/main/effect-05.webp"><strong>안정화기술</strong><span>stabilization</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
+          <li data-reveal style="--d: 3"><a href="product/cosmetic.html?cat=방부제#pd-list" class="m-effect__card" data-bg="../img/main/effect-06.webp"><strong>방부제</strong><span>Stabilization<br>preservatives</span><img src="../img/main/ico-arrow-res.svg" alt="" loading="lazy" decoding="async"></a></li>
         </ul>
       </div>
     </section>
@@ -356,7 +378,7 @@
           <div class="m-cred__swiper swiper">
             <ul class="swiper-wrapper">
               <li class="swiper-slide m-cred__item">
-                <a href="about/patent.html" class="m-cred__link">
+                <a href="about/patent.html?tab=patent" class="m-cred__link">
                   <span class="m-cred__img"><img src="../img/main/cert-patent.webp" alt="" loading="lazy" decoding="async"></span>
                   <span class="m-cred__label">
                     <strong>특허</strong>
@@ -366,7 +388,7 @@
                 </a>
               </li>
               <li class="swiper-slide m-cred__item m-cred__item--up">
-                <a href="about/patent.html" class="m-cred__link">
+                <a href="about/patent.html?tab=cert" class="m-cred__link">
                   <span class="m-cred__img"><img src="../img/main/cert-cert.webp" alt="" loading="lazy" decoding="async"></span>
                   <span class="m-cred__label">
                     <strong>인증</strong>
@@ -376,7 +398,7 @@
                 </a>
               </li>
               <li class="swiper-slide m-cred__item">
-                <a href="about/patent.html" class="m-cred__link">
+                <a href="about/patent.html?tab=award" class="m-cred__link">
                   <span class="m-cred__img"><img src="../img/main/cert-award.webp" alt="" loading="lazy" decoding="async"></span>
                   <span class="m-cred__label">
                     <strong>수상</strong>

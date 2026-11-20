@@ -16,7 +16,7 @@
      - 스크롤(PC) : 영역 고정(pin, 추가 높이 화면 절반 · 최대 400px)
          · 이미지 : 양옆 19% 잘린 상태(clip) → 좌우 여백만 남기고 화면 높이까지 꽉 차게 펼쳐지며 제목 자리로 올라옴
          · 제목 : 윗줄은 오른쪽, 아랫줄은 왼쪽으로 밀려나며 사라짐
-     - 스크롤(모바일) : PC와 같이 고정 후 이미지가 헤더 아래 화면을 꽉 채우며 제목을 덮음
+     - 스크롤(모바일) : PC와 같이 고정 후 이미지가 펼쳐지며 제목을 덮음 (범위 축소 : 이미지 아래 빈 공간 없이 제목 높이만큼만 고정)
   ========================================================= */
 
   function initVisual() {
@@ -190,16 +190,21 @@
       };
     });
 
-    /* 모바일 : PC와 같은 흐름 — 영역 고정(pin) 후 이미지가 헤더 아래 화면을 가로 · 세로 꽉 채우며
-       제목 자리까지 올라와 제목을 덮고, 제목은 좌우로 밀려나 사라짐
-       - 이미지 상자는 처음부터 화면 가로 끝까지(좌우 여백만큼 바깥으로) · 높이는 화면 꽉 찬 높이로 두고,
-         양옆 20px · 아래쪽을 잘라(clip) 시안 크기로 보이게 시작 → 펼쳐질 때 줄바꿈 · 레이아웃 변화 없음
-       - 문구는 처음엔 잘린 이미지 안쪽 20px, 다 펼쳐지면 화면 끝에서 20px */
+    /* 모바일 : PC와 같은 흐름 — 영역 고정(pin) 후 이미지가 펼쳐지며 제목 자리까지 올라와 제목을 덮고,
+       제목은 좌우로 밀려나 사라짐
+       - 이미지 상자는 처음부터 화면 가로 끝까지(좌우 여백만큼 바깥으로) · 높이는 펼친 높이로 두고,
+         양옆 20px · 위아래를 똑같이 잘라(clip) 시안 크기로 보이게 시작 → 이미지 가운데가 항상 보이는 영역 가운데
+       - 문구는 처음엔 잘린 이미지 안쪽 20px, 다 펼쳐지면 화면 끝에서 20px
+       - [범위 축소]
+           · 펼친 높이 : 처음 높이 + 제목 높이(lift)의 40% 까지만 (GROW)
+           · 고정 길이 : 제목 높이 - 늘어난 높이
+             → 이미지 아래 끝과 다음 섹션이 같은 속도로 올라가 처음 · 고정 중 · 끝 어디서도 이미지 아래 빈 공간이 생기지 않음 */
     mm.add("(max-width: 768px)", function () {
       const next = section.nextElementSibling;
       const pin = section.querySelector(".mv__pin");
       const media = visual.querySelector(".mv__media");
       const txt = visual.querySelector(".mv__txt");
+      const GROW = .4;
       let cut = 0;
 
       function gutter() {
@@ -227,9 +232,12 @@
         visual.style.height = "";
         visual.style.marginInline = -g + "px";
         txt.style.paddingInline = g * 2 + "px";
+        /* 모서리 둥글림은 clip-path 의 round 로만 처리 (다 펼쳐지면 직각) */
+        media.style.borderRadius = "0";
 
         const startH = visual.offsetHeight;
-        const fullH = Math.max(startH, document.documentElement.clientHeight - headerH());
+        const avail = document.documentElement.clientHeight - headerH();
+        const fullH = Math.max(startH, Math.min(avail, startH + lift() * GROW));
 
         visual.style.height = fullH + "px";
         next.style.marginTop = -lift() + "px";
@@ -248,7 +256,7 @@
             return "top " + headerH() + "px";
           },
           end: function () {
-            return "+=" + Math.min(Math.max(lift() + cut, 200), 500);
+            return "+=" + Math.max(lift() - cut, 1);
           },
           scrub: 1,
           pin: true,
@@ -259,18 +267,18 @@
         .fromTo(media,
           {
             clipPath: function () {
-              return "inset(0px " + gutter() + "px " + cut + "px " + gutter() + "px round " + radius() + "px)";
+              return "inset(" + cut / 2 + "px " + gutter() + "px " + cut / 2 + "px " + gutter() + "px round " + radius() + "px)";
             }
           },
           { clipPath: "inset(0px 0px 0px 0px round 0px)", ease: "none", duration: 1 }, 0)
         .fromTo(txt,
-          { x: 0, y: function () { return -cut; } },
+          { x: 0, y: function () { return -cut / 2; } },
           { x: function () { return -gutter(); }, y: 0, ease: "none", duration: 1 }, 0)
-        .to(visual, { y: function () { return -lift(); }, ease: "none", duration: 1 }, 0)
+        .fromTo(visual,
+          { y: function () { return -cut / 2; } },
+          { y: function () { return -lift(); }, ease: "none", duration: 1 }, 0)
         .to(top, { xPercent: 60, opacity: 0, ease: "none", duration: 1 }, 0)
-        .to(bottom, { xPercent: -60, opacity: 0, ease: "none", duration: 1 }, 0)
-        /* 다 펼쳐진 상태로 잠깐 유지 */
-        .to({}, { duration: .3 });
+        .to(bottom, { xPercent: -60, opacity: 0, ease: "none", duration: 1 }, 0);
 
       return function () {
         ScrollTrigger.removeEventListener("refreshInit", size);
@@ -278,7 +286,8 @@
         visual.style.height = "";
         visual.style.marginInline = "";
         txt.style.paddingInline = "";
-        gsap.set([media, txt], { clearProps: "all" });
+        media.style.borderRadius = "";
+        gsap.set([media, txt, visual], { clearProps: "all" });
       };
     });
 

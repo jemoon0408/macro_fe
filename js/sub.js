@@ -3,6 +3,19 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* 다른 페이지에서 #앵커로 들어온 경우 : 이미지·공통 헤더가 다 그려진 뒤 대상 위치로 이동 (scroll-margin-top 으로 헤더 높이만큼 띄움) */
+  function scrollToOnLoad(target) {
+    function go() {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+
+    if (document.readyState === "complete") {
+      go();
+    } else {
+      window.addEventListener("load", go, { once: true });
+    }
+  }
+
   /* sub.js 위치(js/) 기준 프로젝트 루트 → 페이지 깊이와 상관없이 이미지 경로 계산 */
   const ROOT_URL = document.currentScript
     ? new URL("../", document.currentScript.src)
@@ -460,6 +473,17 @@
           }
         });
       });
+
+      /* 주소 ?tab=patent|cert|award 로 들어오면 해당 탭만 활성화 (메인 '특허·인증·수상' 카드)
+         - #앵커를 쓰면 브라우저가 탭 위치로 내려가므로 쿼리로 받고, 페이지는 상단부터 보여 줌 */
+      const tabKey = new URLSearchParams(window.location.search).get("tab");
+      const queryTab = tabKey && tabs.find(function (tab) {
+        return tab.id === "tab-" + tabKey;
+      });
+
+      if (queryTab) {
+        select(queryTab, false);
+      }
     });
   }
 
@@ -632,8 +656,15 @@
       || wrap.querySelector("[data-filter-btn].is-active")
       || wrap.querySelector('[data-filter-btn="all"]');
 
+    /* saveState 가 주소를 다시 쓰며 #앵커가 사라지므로 먼저 확인 (메인 '효능별 원료' 카드 → #pd-list) */
+    const fromAnchor = wrap.id && window.location.hash === "#" + wrap.id;
+
     if (initialButton) {
       applyFilter(initialButton, initialPage);
+    }
+
+    if (fromAnchor) {
+      scrollToOnLoad(wrap);
     }
   }
 
