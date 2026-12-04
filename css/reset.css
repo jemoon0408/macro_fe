@@ -73,7 +73,7 @@ a{
   background:transparent;
 }
 
-img, picture, svg, video, canvas{
+img, svg, video, canvas{
   display:block;
   max-width:100%;
   height:auto;
@@ -130,6 +130,12 @@ hr{
 
 [hidden]{
   display:none !important;
+}
+
+/* <picture> : WebP(source) + PNG(img) 두 가지 버전을 감싸기만 하고 박스는 만들지 않음
+   → 기존 img 레이아웃(width·height 100% 등)을 그대로 유지 */
+picture{
+  display:contents;
 }
 
 /* ===== 공통 ===== */

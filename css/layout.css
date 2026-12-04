@@ -342,7 +342,8 @@ main {
     grid-area: 1 / 2;
     width: 44px;
     height: 44px;
-    background: url("../img/common/ico-menu.webp") center / 24px no-repeat;
+    background: url("../img/common/ico-menu.png") center / 24px no-repeat;
+    background: image-set(url("../img/common/ico-menu.webp") type("image/webp"), url("../img/common/ico-menu.png") type("image/png")) center / 24px no-repeat;
   }
 
   /* ----- 메뉴 열림 ----- */
@@ -355,7 +356,8 @@ main {
   }
 
   .header.is-menu-open .header__menu-btn {
-    background-image: url("../img/common/ico-close.webp");
+    background-image: url("../img/common/ico-close.png");
+    background-image: image-set(url("../img/common/ico-close.webp") type("image/webp"), url("../img/common/ico-close.png") type("image/png"));
   }
 
   /* 언어 / YouTube */
@@ -416,7 +418,8 @@ main {
     position: static;
     width: 24px;
     height: 24px;
-    background: url("../img/common/ico-plus.webp") center / contain no-repeat;
+    background: url("../img/common/ico-plus.png") center / contain no-repeat;
+    background: image-set(url("../img/common/ico-plus.webp") type("image/webp"), url("../img/common/ico-plus.png") type("image/png")) center / contain no-repeat;
     transform: none;
     transition: none;
   }
@@ -431,7 +434,8 @@ main {
   }
 
   .gnb__item.is-open .gnb__link::after {
-    background-image: url("../img/common/ico-minus.webp");
+    background-image: url("../img/common/ico-minus.png");
+    background-image: image-set(url("../img/common/ico-minus.webp") type("image/webp"), url("../img/common/ico-minus.png") type("image/png"));
   }
 
   /* 2depth */

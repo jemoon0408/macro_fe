@@ -873,32 +873,42 @@
 
     const bg = section.querySelector(".m-effect__bg");
     const base = bg.querySelector("img");
+    const baseSource = bg.querySelector("source");
+    /* 배경 이미지 구분값 : WebP 경로 (data-bg = WebP, data-bg-png = PNG) */
+    const baseKey = baseSource ? baseSource.getAttribute("srcset") : base.getAttribute("src");
     const cards = Array.from(section.querySelectorAll("[data-bg]"));
     const layers = [];
+    const keys = [];
     /* 기본 선택 : 배경 기본 이미지와 같은 카드 (보습) */
     const defaultIndex = Math.max(0, cards.findIndex(function (card) {
-      return card.dataset.bg === base.getAttribute("src");
+      return card.dataset.bg === baseKey;
     }));
 
     cards.forEach(function (card) {
-      const src = card.dataset.bg;
-      let img = layers.find(function (layer) {
-        return layer.getAttribute("src") === src;
-      });
+      const key = card.dataset.bg;
+      let img = layers[keys.indexOf(key)];
 
-      if (!img && src === base.getAttribute("src")) {
+      if (!img && key === baseKey) {
         img = base;
       }
 
+      /* 두 가지 버전 : <picture><source WebP><img PNG></picture> */
       if (!img) {
+        const picture = document.createElement("picture");
+        const source = document.createElement("source");
+
+        source.srcset = key;
+        source.type = "image/webp";
         img = document.createElement("img");
-        img.src = src;
+        img.src = card.dataset.bgPng || key;
         img.alt = "";
         img.decoding = "async";
-        bg.appendChild(img);
+        picture.append(source, img);
+        bg.appendChild(picture);
       }
 
       layers.push(img);
+      keys.push(key);
     });
 
     function activate(index) {

@@ -91,7 +91,11 @@
   --sv-bg:
     linear-gradient(90deg, rgba(0, 127, 118, .41) 5.59%, rgba(0, 127, 118, 0) 100%),
     linear-gradient(270deg, rgba(15, 42, 42, 0) 5.7%, rgba(15, 42, 42, .74) 87.39%),
-    url("../img/sub/sub-visual-about.webp") center / cover no-repeat;
+    url("../img/sub/sub-visual-about.png") center / cover no-repeat;
+  --sv-bg-webp:
+    linear-gradient(90deg, rgba(0, 127, 118, .41) 5.59%, rgba(0, 127, 118, 0) 100%),
+    linear-gradient(270deg, rgba(15, 42, 42, 0) 5.7%, rgba(15, 42, 42, .74) 87.39%),
+    image-set(url("../img/sub/sub-visual-about.webp") type("image/webp"), url("../img/sub/sub-visual-about.png") type("image/png")) center / cover no-repeat;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -108,6 +112,13 @@
   inset: 0;
   z-index: -1;
   background: var(--sv-bg);
+}
+
+/* WebP 지원 브라우저 : WebP, 미지원 : 위의 PNG */
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .sub-visual__box::before {
+    background: var(--sv-bg-webp);
+  }
 }
 
 .sub-visual__inner {
@@ -721,7 +732,8 @@
 }
 
 .ov-expertise::before {
-  background: url("../img/sub/about/expertise-bg.webp") center / cover no-repeat;
+  background: url("../img/sub/about/expertise-bg.png") center / cover no-repeat;
+  background: image-set(url("../img/sub/about/expertise-bg.webp") type("image/webp"), url("../img/sub/about/expertise-bg.png") type("image/png")) center / cover no-repeat;
   mix-blend-mode: soft-light;
   opacity: .42;
 }
@@ -852,7 +864,8 @@
    비전 : 01 비전 선언 + 미션
 ========================================================= */
 .vs-wrap {
-  background: url("../img/sub/vision/bg-circle.webp") no-repeat center 69px / 1920px auto;
+  background: url("../img/sub/vision/bg-circle.png") no-repeat center 69px / 1920px auto;
+  background: image-set(url("../img/sub/vision/bg-circle.webp") type("image/webp"), url("../img/sub/vision/bg-circle.png") type("image/png")) no-repeat center 69px / 1920px auto;
 }
 
 .vs-intro {
@@ -1294,11 +1307,14 @@
   height: 2264px;
   z-index: 0;
   pointer-events: none;
-  background:
-    linear-gradient(var(--white) 35px, rgba(255, 255, 255, 0) 534px),
+  background: linear-gradient(var(--white) 35px, rgba(255, 255, 255, 0) 534px),
     linear-gradient(rgba(255, 255, 255, 0) 1609px, var(--white) 2178px),
     linear-gradient(90deg, var(--white) calc(50% - 288px), rgba(255, 255, 255, 0) calc(50% + 346px)),
-    url("../img/common/bg-dna.webp") calc(50% + 541px) 0 / 1592px auto no-repeat;
+    url("../img/common/bg-dna.png") calc(50% + 541px) 0 / 1592px auto no-repeat;
+  background: linear-gradient(var(--white) 35px, rgba(255, 255, 255, 0) 534px),
+    linear-gradient(rgba(255, 255, 255, 0) 1609px, var(--white) 2178px),
+    linear-gradient(90deg, var(--white) calc(50% - 288px), rgba(255, 255, 255, 0) calc(50% + 346px)),
+    image-set(url("../img/common/bg-dna.webp") type("image/webp"), url("../img/common/bg-dna.png") type("image/png")) calc(50% + 541px) 0 / 1592px auto no-repeat;
 }
 
 .history .inner {
@@ -1367,11 +1383,17 @@
   border-radius: 20px;
   background:
     linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)),
-    var(--bg) center / cover no-repeat;
+    var(--bg-png) center / cover no-repeat;
   color: var(--white);
   text-align: center;
   line-height: 1.5;
   word-break: keep-all;
+}
+
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .history__banner {
+    background-image: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)), image-set(var(--bg) type("image/webp"), var(--bg-png) type("image/png"));
+  }
 }
 
 .history__banner-en {
@@ -1407,8 +1429,14 @@
   /* --bg : HTML 인라인 지정. url() 은 이 CSS 파일 기준으로 풀리므로 경로는 ../img/... 로 작성 */
   background:
     linear-gradient(rgba(0, 0, 0, var(--dim)), rgba(0, 0, 0, var(--dim))),
-    var(--bg) center / cover no-repeat;
+    var(--bg-png) center / cover no-repeat;
   color: var(--white);
+}
+
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .history__visual {
+    background-image: linear-gradient(rgba(0, 0, 0, var(--dim)), rgba(0, 0, 0, var(--dim))), image-set(var(--bg) type("image/webp"), var(--bg-png) type("image/png"));
+  }
 }
 
 /* 연도 범위 */
@@ -1893,9 +1921,15 @@
   border-radius: clamp(1rem, 2vw, 1.75rem);
   overflow: hidden;
   /* --bg : HTML 인라인 지정. url() 은 이 CSS 파일 기준으로 풀리므로 경로는 ../img/... 로 작성 */
-  background: var(--white) var(--bg) center / cover no-repeat;
+  background: var(--white) var(--bg-png) center / cover no-repeat;
   box-shadow: 2px 4px 10px 3px rgba(0, 0, 0, .06);
   cursor: pointer;
+}
+
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .ingredient-card {
+    background-image: image-set(var(--bg) type("image/webp"), var(--bg-png) type("image/png"));
+  }
 }
 
 .ingredient-card::before,
@@ -2061,8 +2095,14 @@
   border-radius: 28px;
   overflow: hidden;
   /* --bg : HTML 인라인 지정. url() 은 이 CSS 파일 기준으로 풀리므로 경로는 ../img/... 로 작성 */
-  background: var(--ink) var(--bg) center / cover no-repeat;
+  background: var(--ink) var(--bg-png) center / cover no-repeat;
   color: var(--white);
+}
+
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .feature-card {
+    background-image: image-set(var(--bg) type("image/webp"), var(--bg-png) type("image/png"));
+  }
 }
 
 /* 딥그린 하단 페이드 */
@@ -3077,10 +3117,12 @@
   .history::before {
     top: 300px;
     height: 1280px;
-    background:
-      linear-gradient(var(--white) 20px, rgba(255, 255, 255, 0) 300px),
+    background: linear-gradient(var(--white) 20px, rgba(255, 255, 255, 0) 300px),
       linear-gradient(rgba(255, 255, 255, 0) 900px, var(--white) 1230px),
-      url("../img/common/bg-dna.webp") calc(50% + 260px) 0 / 900px auto no-repeat;
+      url("../img/common/bg-dna.png") calc(50% + 260px) 0 / 900px auto no-repeat;
+    background: linear-gradient(var(--white) 20px, rgba(255, 255, 255, 0) 300px),
+      linear-gradient(rgba(255, 255, 255, 0) 900px, var(--white) 1230px),
+      image-set(url("../img/common/bg-dna.webp") type("image/webp"), url("../img/common/bg-dna.png") type("image/png")) calc(50% + 260px) 0 / 900px auto no-repeat;
     opacity: .8;
   }
 
@@ -3779,7 +3821,8 @@
 }
 
 /* 게시물마다 이미지 비율이 달라 원본 비율 그대로 (가로 넘치면 축소) */
-.board-view__body > img {
+.board-view__body > img,
+.board-view__body > picture > img {
   width: auto;
   max-width: 100%;
   height: auto;
@@ -4254,7 +4297,8 @@
     border-radius: 20px;
   }
 
-  .board-view__body > img {
+  .board-view__body > img,
+  .board-view__body > picture > img {
     border-radius: 12px;
   }
 
@@ -4389,8 +4433,14 @@
   min-height: 410px;
   border-radius: 32px;
   /* --hero : 원료별 비주얼 (HTML 인라인, 경로는 이 CSS 기준) */
-  background: var(--white) var(--hero, url("../img/sub/product/detail/v2g-visual.webp")) center / cover no-repeat;
+  background: var(--white) var(--hero-png, url("../img/sub/product/detail/v2g-visual.png")) center / cover no-repeat;
   overflow: hidden;
+}
+
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  .pd-hero__box {
+    background-image: image-set(var(--hero, url("../img/sub/product/detail/v2g-visual.webp")) type("image/webp"), var(--hero-png, url("../img/sub/product/detail/v2g-visual.png")) type("image/png"));
+  }
 }
 
 /* 좌측 화이트 페이드 */
@@ -4631,7 +4681,8 @@
   content: "";
   width: 12px;
   height: 14px;
-  background: url("../img/sub/product/detail/ico-doc.webp") center / contain no-repeat;
+  background: url("../img/sub/product/detail/ico-doc.png") center / contain no-repeat;
+  background: image-set(url("../img/sub/product/detail/ico-doc.webp") type("image/webp"), url("../img/sub/product/detail/ico-doc.png") type("image/png")) center / contain no-repeat;
 }
 
 .pd-spec__btn i {
@@ -4776,7 +4827,8 @@
   top: -49.85%;
   bottom: auto;
   height: 409.09%;
-  background: url("../img/sub/product/detail/sample-bg.webp") 0 0 / 100% 100% no-repeat;
+  background: url("../img/sub/product/detail/sample-bg.png") 0 0 / 100% 100% no-repeat;
+  background: image-set(url("../img/sub/product/detail/sample-bg.webp") type("image/webp"), url("../img/sub/product/detail/sample-bg.png") type("image/png")) 0 0 / 100% 100% no-repeat;
   opacity: .83;
 }
 
@@ -4793,7 +4845,8 @@
 }
 
 .pd-quick__btn--tds::before {
-  background: url("../img/sub/product/detail/tds-bg.webp") center / cover no-repeat;
+  background: url("../img/sub/product/detail/tds-bg.png") center / cover no-repeat;
+  background: image-set(url("../img/sub/product/detail/tds-bg.webp") type("image/webp"), url("../img/sub/product/detail/tds-bg.png") type("image/png")) center / cover no-repeat;
   opacity: .23;
 }
 
@@ -5224,7 +5277,11 @@
   --sv-bg:
     linear-gradient(90deg, rgba(0, 127, 118, .4) 5.59%, rgba(0, 127, 118, 0) 54.62%),
     linear-gradient(270deg, rgba(15, 42, 42, 0) 21.68%, rgba(15, 42, 42, .47) 86.64%),
-    url("../img/sub/sub-visual-tech.webp") center / cover no-repeat;
+    url("../img/sub/sub-visual-tech.png") center / cover no-repeat;
+  --sv-bg-webp:
+    linear-gradient(90deg, rgba(0, 127, 118, .4) 5.59%, rgba(0, 127, 118, 0) 54.62%),
+    linear-gradient(270deg, rgba(15, 42, 42, 0) 21.68%, rgba(15, 42, 42, .47) 86.64%),
+    image-set(url("../img/sub/sub-visual-tech.webp") type("image/webp"), url("../img/sub/sub-visual-tech.png") type("image/png")) center / cover no-repeat;
 }
 
 /* 소식/홍보 서브 비주얼 (시안 515:3845) */
@@ -5232,7 +5289,11 @@
   --sv-bg:
     linear-gradient(90deg, rgba(0, 127, 118, .4) 5.59%, rgba(0, 127, 118, 0) 96.41%),
     linear-gradient(270deg, rgba(15, 42, 42, 0) 25.44%, rgba(15, 42, 42, .74) 87.39%),
-    url("../img/sub/sub-visual-news.webp") center / cover no-repeat;
+    url("../img/sub/sub-visual-news.png") center / cover no-repeat;
+  --sv-bg-webp:
+    linear-gradient(90deg, rgba(0, 127, 118, .4) 5.59%, rgba(0, 127, 118, 0) 96.41%),
+    linear-gradient(270deg, rgba(15, 42, 42, 0) 25.44%, rgba(15, 42, 42, .74) 87.39%),
+    image-set(url("../img/sub/sub-visual-news.webp") type("image/webp"), url("../img/sub/sub-visual-news.png") type("image/png")) center / cover no-repeat;
 }
 
 /* 탭 5개가 1260 안에 들어가도록 시안 글자 크기(19px) 적용 */
@@ -5404,7 +5465,8 @@
   right: -26px;
   width: 20px;
   height: 20px;
-  background: url("../img/sub/tech/bio-step-arrow.webp") center / contain no-repeat;
+  background: url("../img/sub/tech/bio-step-arrow.png") center / contain no-repeat;
+  background: image-set(url("../img/sub/tech/bio-step-arrow.webp") type("image/webp"), url("../img/sub/tech/bio-step-arrow.png") type("image/png")) center / contain no-repeat;
 }
 
 .tc-steps__badge {
@@ -5542,7 +5604,8 @@
   justify-content: center;
   width: var(--gap);
   height: 24px;
-  background: url("../img/sub/tech/nat-link.webp") center / 100% 100% no-repeat;
+  background: url("../img/sub/tech/nat-link.png") center / 100% 100% no-repeat;
+  background: image-set(url("../img/sub/tech/nat-link.webp") type("image/webp"), url("../img/sub/tech/nat-link.png") type("image/png")) center / 100% 100% no-repeat;
   transform: translateY(-50%);
 }
 
@@ -5750,7 +5813,8 @@
   left: 50%;
   width: 2px;
   height: 30px;
-  background: url("../img/sub/tech/chem-card-line.webp") center / 100% 100% no-repeat;
+  background: url("../img/sub/tech/chem-card-line.png") center / 100% 100% no-repeat;
+  background: image-set(url("../img/sub/tech/chem-card-line.webp") type("image/webp"), url("../img/sub/tech/chem-card-line.png") type("image/png")) center / 100% 100% no-repeat;
   transform: translateX(-50%);
 }
 
@@ -5807,7 +5871,8 @@
 .tc-molecule__arrow {
   flex: 0 0 50px;
   height: 454px;
-  background: url("../img/sub/tech/chem-arrow.webp") center / contain no-repeat;
+  background: url("../img/sub/tech/chem-arrow.png") center / contain no-repeat;
+  background: image-set(url("../img/sub/tech/chem-arrow.webp") type("image/webp"), url("../img/sub/tech/chem-arrow.png") type("image/png")) center / contain no-repeat;
 }
 
 /* 단계 등장 : 섹션 진입 시 01 카드 → 구조식·설명 → 화살표 → 02 카드 → 구조식·설명 을 빠르게 한 번
@@ -5947,7 +6012,8 @@
   line-height: 1.2;
   text-align: center;
   color: var(--white);
-  background: linear-gradient(rgba(0, 127, 118, .63), rgba(0, 127, 118, .63)), url("../img/sub/tech/chem-silicate.webp") center / cover no-repeat;
+  background: linear-gradient(rgba(0, 127, 118, .63), rgba(0, 127, 118, .63)), url("../img/sub/tech/chem-silicate.png") center / cover no-repeat;
+  background: linear-gradient(rgba(0, 127, 118, .63), rgba(0, 127, 118, .63)), image-set(url("../img/sub/tech/chem-silicate.webp") type("image/webp"), url("../img/sub/tech/chem-silicate.png") type("image/png")) center / cover no-repeat;
   transform: translateX(-50%);
 }
 
@@ -6097,7 +6163,8 @@
   width: calc(236 * var(--u));
   height: calc(236 * var(--u));
   padding: calc(6 * var(--u));
-  background: url("../img/sub/tech/ads-ring.webp") center / 100% 100% no-repeat;
+  background: url("../img/sub/tech/ads-ring.png") center / 100% 100% no-repeat;
+  background: image-set(url("../img/sub/tech/ads-ring.webp") type("image/webp"), url("../img/sub/tech/ads-ring.png") type("image/png")) center / 100% 100% no-repeat;
 }
 
 .tc-lipo__bubble--1 {
@@ -7726,7 +7793,8 @@ html.kbd-nav .pd-toc__list a:focus-visible {
   grid-column: 1 / -1;
 }
 
-.pd-data__card--wide > img {
+.pd-data__card--wide > img,
+.pd-data__card--wide > picture > img {
   height: 330px;
 }
 
@@ -7990,11 +8058,13 @@ html.kbd-nav .pd-toc__list a:focus-visible {
   border-radius: 8px;
 }
 
-.pd-flow__img img + .pd-flow__plus + img {
+.pd-flow__img img + .pd-flow__plus + img,
+.pd-flow__img picture + .pd-flow__plus + picture > img {
   max-width: 42%;
 }
 
-.pd-flow__img img:has(+ .pd-flow__plus) {
+.pd-flow__img img:has(+ .pd-flow__plus),
+.pd-flow__img picture:has(+ .pd-flow__plus) > img {
   max-width: 45%;
 }
 
@@ -8433,7 +8503,8 @@ a.pd-lineup__item:hover {
     font-size: .9375rem;
   }
 
-  .pd-data__card--wide > img {
+  .pd-data__card--wide > img,
+  .pd-data__card--wide > picture > img {
     height: auto;
     aspect-ratio: 414 / 265;
   }

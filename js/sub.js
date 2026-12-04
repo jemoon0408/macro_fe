@@ -347,16 +347,25 @@
   ========================================================= */
 
   function initPromoFallback() {
-    /* WebP 미지원(include.js 의 html.no-webp)이면 PNG */
-    const logo = new URL("img/common/logo." + (document.documentElement.classList.contains("no-webp") ? "png" : "webp"), ROOT_URL).href;
+    /* 로고도 두 가지 버전 : <picture> 의 source 는 WebP, img 는 PNG */
+    const logoWebp = new URL("img/common/logo.webp", ROOT_URL).href;
+    const logoPng = new URL("img/common/logo.png", ROOT_URL).href;
 
     function toEmpty(img) {
-      const box = img.parentElement;
+      const picture = img.parentElement.tagName === "PICTURE" ? img.parentElement : null;
+      const box = picture ? picture.parentElement : img.parentElement;
       const block = box.classList[0].replace(/__img$/, "");
 
       box.classList.add(block + "__img--empty");
       img.classList.add(block + "__logo");
-      img.src = logo;
+
+      if (picture) {
+        picture.querySelectorAll("source").forEach(function (source) {
+          source.srcset = logoWebp;
+        });
+      }
+
+      img.src = logoPng;
     }
 
     document.querySelectorAll(
@@ -484,6 +493,57 @@
       if (queryTab) {
         select(queryTab, false);
       }
+    });
+  }
+
+
+  /* =========================================================
+     특허·인증·수상 : 목록 페이지 나누기 ([data-paged] 안 카드를 data-page-size 개씩)
+  ========================================================= */
+
+  function initPaged() {
+    document.querySelectorAll("[data-paged]").forEach(function (wrap) {
+      const cards = Array.from(wrap.querySelectorAll(".award-card"));
+      const pager = wrap.querySelector("[data-pagination]");
+      const pageSize = Number(wrap.dataset.pageSize) || cards.length;
+      const total = Math.max(1, Math.ceil(cards.length / pageSize));
+
+      if (!pager) {
+        return;
+      }
+
+      function showPage(page) {
+        const current = Math.min(Math.max(1, page), total);
+
+        cards.forEach(function (card, index) {
+          card.hidden = index < (current - 1) * pageSize || index >= current * pageSize;
+        });
+
+        pager.hidden = total < 2;
+        pager.querySelector(".pagination__list").innerHTML = Array.from({ length: total }, function (_, index) {
+          const number = index + 1;
+
+          return number === current
+            ? '<li><a href="#" class="is-active" aria-current="page" data-page="' + number + '">' + number + "</a></li>"
+            : '<li><a href="#" data-page="' + number + '">' + number + "</a></li>";
+        }).join("");
+        pager.querySelector("[data-page-prev]").dataset.page = String(current - 1);
+        pager.querySelector("[data-page-next]").dataset.page = String(current + 1);
+      }
+
+      pager.addEventListener("click", function (event) {
+        const link = event.target.closest("[data-page]");
+
+        if (!link) {
+          return;
+        }
+
+        event.preventDefault();
+        showPage(Number(link.dataset.page));
+        wrap.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      });
+
+      showPage(1);
     });
   }
 
@@ -1043,6 +1103,7 @@
   initCertMarquee();
   initFillText();
   initTabs();
+  initPaged();
   initFilter();
   initBackLink();
   initFeatureSwiper();

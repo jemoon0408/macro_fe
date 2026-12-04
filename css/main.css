@@ -745,7 +745,7 @@
 }
 
 /* 항염효과 이미지 : 원본 가장자리에 검정 테두리(최대 약 0.9%)가 있어 살짝 키워 화면 밖으로 밀어냄 */
-.m-effect__bg img[src$="effect-04.webp"] {
+.m-effect__bg img[src$="effect-04.png"] {
   transform: scale(1.04);
 }
 
@@ -974,9 +974,10 @@
   right: 0;
   height: 2124px;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, var(--white) calc(50% - 288px), rgba(255, 255, 255, 0) calc(50% + 346px)),
-    url("../img/common/bg-dna.webp") calc(50% + 623px) 0 / 1493px auto no-repeat;
+  background: linear-gradient(90deg, var(--white) calc(50% - 288px), rgba(255, 255, 255, 0) calc(50% + 346px)),
+    url("../img/common/bg-dna.png") calc(50% + 623px) 0 / 1493px auto no-repeat;
+  background: linear-gradient(90deg, var(--white) calc(50% - 288px), rgba(255, 255, 255, 0) calc(50% + 346px)),
+    image-set(url("../img/common/bg-dna.webp") type("image/webp"), url("../img/common/bg-dna.png") type("image/png")) calc(50% + 623px) 0 / 1493px auto no-repeat;
 }
 
 /* 텍스트 쪽(왼쪽) · 위 · 아래로 자연스럽게 사라짐 */
@@ -1086,7 +1087,8 @@
   border-radius: 28px;
 }
 
-.m-youtube__card > img {
+.m-youtube__card > img,
+.m-youtube__card > picture > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1139,7 +1141,8 @@
   text-overflow: ellipsis;
 }
 
-.m-youtube__card:hover > img {
+.m-youtube__card:hover > img,
+.m-youtube__card:hover > picture > img {
   transform: scale(1.05);
 }
 
@@ -1225,7 +1228,8 @@
 /* 질감 이미지 */
 .m-cred__label::before {
   z-index: -1;
-  background: url("../img/main/cred-label.webp") 0 16% / 100% 409% no-repeat;
+  background: url("../img/main/cred-label.png") 0 16% / 100% 409% no-repeat;
+  background: image-set(url("../img/main/cred-label.webp") type("image/webp"), url("../img/main/cred-label.png") type("image/png")) 0 16% / 100% 409% no-repeat;
   opacity: .5;
 }
 
@@ -1935,8 +1939,8 @@
   .m-dna__bg {
     height: 1200px;
     opacity: .7;
-    background:
-      url("../img/common/bg-dna.webp") calc(50% + 300px) 0 / 840px auto no-repeat;
+    background: url("../img/common/bg-dna.png") calc(50% + 300px) 0 / 840px auto no-repeat;
+    background: image-set(url("../img/common/bg-dna.webp") type("image/webp"), url("../img/common/bg-dna.png") type("image/png")) calc(50% + 300px) 0 / 840px auto no-repeat;
   }
 
   .m-dna::before {
