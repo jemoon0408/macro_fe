@@ -431,6 +431,62 @@
 
 
   /* =========================================================
+     연혁 : 스크롤 위치의 항목에 타임라인 점(.is-active) 표시
+     - 화면 가운데 기준선을 지난 마지막 항목이 현재 항목 (아직 안 지났으면 첫 항목)
+  ========================================================= */
+
+  function initHistoryTimeline() {
+    const list = document.querySelector(".history__list");
+
+    if (!list) {
+      return;
+    }
+
+    const items = Array.from(list.querySelectorAll(".history__timeline li"));
+    let current = null;
+    let ticking = false;
+
+    if (!items.length) {
+      return;
+    }
+
+    function update() {
+      const line = window.innerHeight * .5;
+      let active = items[0];
+
+      items.forEach(function (item) {
+        if (item.getBoundingClientRect().top <= line) {
+          active = item;
+        }
+      });
+
+      if (active !== current) {
+        if (current) {
+          current.classList.remove("is-active");
+        }
+
+        active.classList.add("is-active");
+        current = active;
+      }
+
+      ticking = false;
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    list.classList.add("is-tracking");
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+  }
+
+
+  /* =========================================================
      오시는 길 : 공장 탭 (role="tab")
      - 클릭 / 좌우 방향키 / Home·End
   ========================================================= */
@@ -1102,6 +1158,7 @@
   initIdentity();
   initCertMarquee();
   initFillText();
+  initHistoryTimeline();
   initTabs();
   initPaged();
   initFilter();

@@ -1485,10 +1485,14 @@
   height: var(--dot);
   border-radius: 50%;
   background: #ddd;
+  transition: background .3s, box-shadow .3s, width .3s, height .3s, top .3s, left .3s;
 }
 
-/* 첫 항목 : 연한 원(18px) 안에 진한 점(9px) */
-.history__timeline li:first-child::before {
+/* 현재 항목 : 연한 원(18px) 안에 진한 점(9px)
+   - 스크롤 위치에 따라 sub.js(initHistoryTimeline)가 .is-active 를 옮김
+   - 스크립트 실행 전에는 각 시기 첫 항목에 표시 */
+.history__list:not(.is-tracking) .history__timeline li:first-child::before,
+.history__timeline li.is-active::before {
   --dot: 9px;
   background: var(--brand);
   box-shadow: 0 0 0 4.5px rgba(0, 127, 118, .22);
@@ -1499,6 +1503,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
+  transition: font-size .3s;
   color: var(--ink);
 }
 
@@ -1507,6 +1512,21 @@
   font-size: 1.125rem;
   line-height: 1.5;
   color: var(--muted);
+  transition: font-size .3s, color .3s;
+}
+
+/* 현재 항목(스크롤 위치) : 연도 · 내용 글자 크게, 점은 커진 연도 첫 줄 가운데로 */
+.history__timeline li.is-active {
+  --dot-y: 15px;
+}
+
+.history__timeline li.is-active strong {
+  font-size: 1.875rem;
+}
+
+.history__timeline li.is-active p {
+  font-size: 1.25rem;
+  color: var(--ink);
 }
 
 
@@ -2512,6 +2532,14 @@
     font-size: 1rem;
   }
 
+  .history__timeline li.is-active strong {
+    font-size: 1.625rem;
+  }
+
+  .history__timeline li.is-active p {
+    font-size: 1.125rem;
+  }
+
   /* 오시는 길 */
   .location__map,
   .parking {
@@ -3204,12 +3232,25 @@
     font-size: 0.9375rem;
   }
 
+  .history__timeline li.is-active strong {
+    font-size: 1.375rem;
+  }
+
+  .history__timeline li.is-active p {
+    font-size: 1rem;
+  }
+
   .history__timeline li::before {
     --dot: 7px;
     --dot-y: 9px;
   }
 
-  .history__timeline li:first-child::before {
+  .history__timeline li.is-active::before {
+    --dot-y: 13px;
+  }
+
+  .history__list:not(.is-tracking) .history__timeline li:first-child::before,
+  .history__timeline li.is-active::before {
     --dot: 8px;
     box-shadow: 0 0 0 4px rgba(0, 127, 118, .22);
   }
