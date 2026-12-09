@@ -26,7 +26,7 @@
 }
 
 .m-head__title {
-  font-size: 55px;
+  font-size: 3.4375rem;
   font-weight: 400;
   line-height: 1.45;
   color: var(--ink);
@@ -43,7 +43,7 @@
 
 .m-head__en {
   font-family: var(--font-serif);
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 700;
   line-height: 1.45;
   color: var(--brand);
@@ -74,7 +74,7 @@
 }
 
 .mv__title-top {
-  font-size: clamp(49px, 8.07vw, 155px);
+  font-size: clamp(3.0625rem, 8.07vw, 9.6875rem);
 }
 
 .mv__title-top,
@@ -85,7 +85,7 @@
 .mv__title-bottom {
   display: flex;
   justify-content: flex-end;
-  font-size: clamp(31px, 6.09vw, 117px);
+  font-size: clamp(1.9375rem, 6.09vw, 7.3125rem);
 }
 
 /* 제목 등장 : 아래에서 차오르듯 (hucord textClip) - 윗줄 0.3s, 아랫줄 1.3s */
@@ -137,7 +137,7 @@
 
 .mv__title-bottom strong {
   font-family: var(--font-en);
-  font-size: clamp(31px, 5.78vw, 111px);
+  font-size: clamp(1.9375rem, 5.78vw, 6.9375rem);
   font-weight: 700;
   line-height: 1.45;
   color: var(--ink);
@@ -181,14 +181,14 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
-  font-size: clamp(24px, 4.01vw, 77px);
+  font-size: clamp(1.5rem, 4.01vw, 4.8125rem);
   font-weight: 400;
   line-height: 1.2;
   word-break: keep-all;
 }
 
 .mv__heading strong {
-  font-size: clamp(24px, 3.75vw, 72px);
+  font-size: clamp(1.5rem, 3.75vw, 4.5rem);
   font-weight: 700;
 }
 
@@ -201,7 +201,7 @@
 
 .mv__desc {
   margin-top: 32px;
-  font-size: clamp(15px, 1.3vw, 25px);
+  font-size: clamp(0.9375rem, 1.3vw, 1.5625rem);
   line-height: 1.45;
 }
 
@@ -214,7 +214,7 @@
 }
 
 .m-facts__title {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 800;
   line-height: 1.2;
   color: var(--brand);
@@ -235,7 +235,7 @@
 
 .m-facts__num {
   font-family: var(--font-en);
-  font-size: 75px;
+  font-size: 4.6875rem;
   font-weight: 700;
   color: var(--brand);
   font-variant-numeric: tabular-nums;
@@ -243,12 +243,12 @@
 
 .m-facts__en {
   font-family: var(--font-en);
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
 .m-facts__desc {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--muted);
 }
@@ -289,7 +289,7 @@
 
 .m-green__nav-list a {
   display: block;
-  font-size: 23px;
+  font-size: 1.4375rem;
   line-height: 1.45;
   color: #99fff2;
   opacity: .7;
@@ -301,7 +301,7 @@
 }
 
 .m-green__nav-list a.is-active {
-  font-size: 29px;
+  font-size: 1.8125rem;
   font-weight: 800;
   color: var(--white);
   opacity: 1;
@@ -339,7 +339,7 @@
 
 .m-green__item-title {
   margin-top: 40px;
-  font-size: 36px;
+  font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.45;
   word-break: keep-all;
@@ -347,17 +347,17 @@
 
 .m-green__item-desc {
   margin-top: 18px;
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.45;
   word-break: keep-all;
 }
 
 .m-green__item--sm .m-green__item-title {
-  font-size: 31px;
+  font-size: 1.9375rem;
 }
 
 .m-green__item--sm .m-green__item-desc {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 /* =========================================================
@@ -387,7 +387,7 @@
 
 .m-core__num {
   font-family: var(--font-en);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.45;
   color: var(--brand);
@@ -396,7 +396,7 @@
 .m-core__name {
   margin-top: 15px;
   font-family: var(--font-en);
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--brand);
@@ -404,7 +404,7 @@
 
 .m-core__desc {
   margin-top: 15px;
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -435,7 +435,7 @@
   border-radius: 50%;
   background: var(--white);
   font-family: var(--font-en);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--brand);
   opacity: 0;
@@ -477,7 +477,7 @@
   padding-bottom: 3px;
   border-bottom: 2px solid transparent;
   font-family: var(--font-en);
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -.02em;
@@ -577,12 +577,12 @@
 }
 
 .m-tech__num {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.45;
 }
 
 .m-tech__card.is-active .m-tech__num {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -596,14 +596,14 @@
 
 .m-tech__name {
   font-family: var(--font-en);
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.2;
   word-break: break-word;
 }
 
 .m-tech__desc {
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -633,11 +633,11 @@
 }
 
 .m-tech__card.is-active .m-tech__name {
-  font-size: 60px;
+  font-size: 3.75rem;
 }
 
 .m-tech__card.is-active .m-tech__desc {
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.2;
   color: var(--white);
 }
@@ -674,7 +674,7 @@
   padding: 17px 24px;
   border-radius: 32px;
   background: var(--white);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.45;
   color: var(--brand);
@@ -799,14 +799,14 @@
 }
 
 .m-effect__card strong {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 700;
   color: #00665e;
 }
 
 .m-effect__card span {
   font-family: var(--font-en);
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -941,7 +941,7 @@
   gap: 22px;
   margin-top: 6px;
   font-family: var(--font-en);
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.45;
   color: var(--brand);
   white-space: pre-wrap;
@@ -1027,7 +1027,7 @@
 }
 
 .m-youtube__title {
-  font-size: 36px;
+  font-size: 2.25rem;
   font-weight: 700;
   line-height: 1.4;
   color: var(--ink);
@@ -1035,7 +1035,7 @@
 
 .m-youtube__desc {
   margin-top: 20px;
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.4;
   color: var(--muted);
 }
@@ -1048,7 +1048,7 @@
   padding: 18px 25px;
   border-radius: 32px;
   background: var(--brand);
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.4;
   color: var(--white);
@@ -1133,7 +1133,7 @@
   overflow: hidden;
   width: 100%;
   font-family: var(--font-en);
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.4;
   color: var(--white);
@@ -1243,12 +1243,12 @@
 }
 
 .m-cred__label strong {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 700;
 }
 
 .m-cred__label span {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .m-cred__label img {
@@ -1273,11 +1273,11 @@
   }
 
   .m-head__title {
-    font-size: 44px;
+    font-size: 2.75rem;
   }
 
   .m-head__en {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 
   .mv__pin {
@@ -1295,7 +1295,7 @@
   }
 
   .m-facts__num {
-    font-size: 60px;
+    font-size: 3.75rem;
   }
 
   .m-green {
@@ -1309,16 +1309,16 @@
 
   .m-green__item-title {
     margin-top: 30px;
-    font-size: 30px;
+    font-size: 1.875rem;
   }
 
   .m-green__item--sm .m-green__item-title {
-    font-size: 27px;
+    font-size: 1.6875rem;
   }
 
   .m-green__item-desc,
   .m-green__item--sm .m-green__item-desc {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .m-tech__body {
@@ -1329,17 +1329,26 @@
     --small: 190px;
   }
 
+  /* 선택 안 된 카드 글자 축소 (선택 카드는 아래 is-active 규칙 유지) */
+  .m-tech__name {
+    font-size: 1.5rem;
+  }
+
+  .m-tech__desc {
+    font-size: 1rem;
+  }
+
   .m-tech__card.is-active .m-tech__name {
-    font-size: 46px;
+    font-size: 2.875rem;
     white-space: normal;
   }
 
   .m-tech__card.is-active .m-tech__desc {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
 
   .m-tech__tabs button {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 
 
@@ -1386,11 +1395,11 @@
   }
 
   .m-cred__label strong {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
 
   .m-cred__label span {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .m-cred__label img {
@@ -1404,7 +1413,7 @@
 ========================================================= */
 @media (max-width: 1024px) {
   .m-head__title {
-    font-size: 36px;
+    font-size: 2.25rem;
   }
 
   .m-head__title span {
@@ -1412,15 +1421,15 @@
   }
 
   .m-head__en {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 
   .m-facts__num {
-    font-size: 48px;
+    font-size: 3rem;
   }
 
   .m-facts__desc {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 
   .m-green__inner {
@@ -1447,16 +1456,25 @@
   }
 
   .m-core__name {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 
   .m-core__desc {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .m-core__img {
     height: 180px;
     margin-top: 40px;
+  }
+
+  /* 선택 안 된 카드 글자 축소 */
+  .m-tech__name {
+    font-size: 1.4375rem;
+  }
+
+  .m-tech__desc {
+    font-size: 1rem;
   }
 
   .m-tech__tabs {
@@ -1479,11 +1497,11 @@
   }
 
   .m-effect__card strong {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
 
   .m-effect__card span {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 
   .m-youtube__body {
@@ -1517,7 +1535,7 @@
   }
 
   .m-head__title {
-    font-size: 27px;
+    font-size: 1.6875rem;
     line-height: 1.28;
   }
 
@@ -1526,7 +1544,7 @@
   }
 
   .m-head__en {
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.5;
   }
 
@@ -1541,7 +1559,7 @@
 
   /* 모바일 : 아랫줄과 같이 가운데 정렬 */
   .mv__title-top {
-    font-size: 49px;
+    font-size: 3.0625rem;
     text-align: center;
   }
 
@@ -1552,11 +1570,11 @@
   .mv__title-bottom {
     justify-content: center;
     margin-top: 4px;
-    font-size: 31px;
+    font-size: 1.9375rem;
   }
 
   .mv__title-bottom strong {
-    font-size: 31px;
+    font-size: 1.9375rem;
     line-height: 1.28;
   }
 
@@ -1573,17 +1591,17 @@
 
   .mv__heading {
     gap: 1px;
-    font-size: 24px;
+    font-size: 1.5rem;
     line-height: 1.28;
   }
 
   .mv__heading strong {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
 
   .mv__desc {
     margin-top: 24px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 
@@ -1593,7 +1611,7 @@
   }
 
   .m-facts__title {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 
   .m-facts__list {
@@ -1607,15 +1625,15 @@
   }
 
   .m-facts__num {
-    font-size: 27px;
+    font-size: 1.6875rem;
   }
 
   .m-facts__en {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 
   .m-facts__desc {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   /* 그린 케미스트리 */
@@ -1634,7 +1652,7 @@
 
   .m-green__nav-list a,
   .m-green__nav-list a.is-active {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.4;
   }
 
@@ -1679,13 +1697,13 @@
   .m-green__item-title,
   .m-green__item--sm .m-green__item-title {
     margin-top: 24px;
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 
   .m-green__item-desc,
   .m-green__item--sm .m-green__item-desc {
     margin-top: 11px;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
@@ -1707,18 +1725,18 @@
   }
 
   .m-core__num {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 
   .m-core__name {
     margin-top: 6px;
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.28;
   }
 
   .m-core__desc {
     margin-top: 6px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .m-core__img {
@@ -1732,7 +1750,7 @@
     height: 40px;
     right: 12px;
     bottom: 12px;
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   /* 5대 기술 */
@@ -1783,11 +1801,11 @@
 
   .m-tech__num,
   .m-tech__card.is-active .m-tech__num {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 
   .m-tech__card.is-active .m-tech__num {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .m-tech__txt,
@@ -1804,23 +1822,23 @@
   }
 
   .m-tech__name {
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.5;
   }
 
   .m-tech__card.is-active .m-tech__name {
-    font-size: 27px;
+    font-size: 1.6875rem;
     line-height: 1.28;
   }
 
   .m-tech__desc,
   .m-tech__card.is-active .m-tech__desc {
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.5;
   }
 
   .m-tech__card.is-active .m-tech__desc {
-    font-size: 16px;
+    font-size: 1rem;
   }
 
   .m-tech__card.is-active .m-tech__btn {
@@ -1830,7 +1848,7 @@
     margin-top: 24px;
     padding: 11px 20px;
     border-radius: 24px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.5;
   }
 
@@ -1842,7 +1860,7 @@
 
   .m-tech__tabs button {
     padding: 10px 9px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.5;
   }
 
@@ -1883,11 +1901,11 @@
   }
 
   .m-effect__card strong {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 
   .m-effect__card span {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 
   .m-effect__card img {
@@ -1928,7 +1946,7 @@
 
   .m-partner__cert {
     gap: 12px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   .m-partner__cert::before {
@@ -1966,13 +1984,13 @@
   }
 
   .m-youtube__title {
-    font-size: 23px;
+    font-size: 1.4375rem;
     line-height: 1.28;
   }
 
   .m-youtube__desc {
     margin-top: 15px;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
@@ -1983,7 +2001,7 @@
     margin-top: 20px;
     padding: 12px 18px;
     border-radius: 24px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.5;
   }
 
@@ -2011,7 +2029,7 @@
   }
 
   .m-youtube__name {
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.5;
   }
 
@@ -2052,11 +2070,11 @@
   }
 
   .m-cred__label strong {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
 
   .m-cred__label span {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   .m-cred__label img {

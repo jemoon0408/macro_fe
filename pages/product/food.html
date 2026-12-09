@@ -48,9 +48,18 @@
     <!-- 원료 목록 -->
     <section class="pd-list" id="pd-list" data-filter data-page-size="6">
       <div class="inner">
-        <div class="sec-head">
-          <p class="sec-head__en">Find your ingredient</p>
-          <h2 class="sec-head__title">전체 식품 첨가물</h2>
+        <div class="pd-list__top">
+          <div class="sec-head">
+            <p class="sec-head__en">Find your ingredient</p>
+            <h2 class="sec-head__title">전체 식품 첨가물</h2>
+          </div>
+          <form class="pd-search" action="#" role="search" data-search>
+            <label class="pd-search__field">
+              <span class="sr-only">원료명 검색</span>
+              <input type="search" name="q" placeholder="원료명을 입력하세요" autocomplete="off" data-search-input>
+            </label>
+            <button type="submit" class="pd-search__btn"><picture><source srcset="../../img/sub/news/ico-search.webp" type="image/webp"><img src="../../img/sub/news/ico-search.png" alt="검색"></picture></button>
+          </form>
         </div>
 
         <ul class="chip-list chip-list--fill" aria-label="분류별 탐색">

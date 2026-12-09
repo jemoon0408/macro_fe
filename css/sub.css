@@ -1892,6 +1892,54 @@
   gap: 36px;
 }
 
+/* 제목 + 원료명 검색 (입력하는 대로 목록이 바로 걸러짐 · Enter 는 첫 결과로 이동) */
+.pd-list__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pd-search {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 400px;
+  max-width: 100%;
+  height: 56px;
+  padding-right: 22px;
+  border-radius: 100px;
+  background: var(--soft);
+}
+
+.pd-search__field {
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-search__field input {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px 0 28px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pd-search__field input::placeholder {
+  color: var(--ink);
+  opacity: .3;
+}
+
+.pd-search__btn {
+  flex-shrink: 0;
+}
+
+.pd-search__btn img {
+  width: 26px;
+  height: 26px;
+}
+
 .chip-list {
   display: flex;
   gap: 12px;
@@ -3418,6 +3466,29 @@
 
   .pd-list .inner {
     gap: 20px;
+  }
+
+  .pd-list__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .pd-search {
+    width: 100%;
+    height: 48px;
+    padding-right: 16px;
+  }
+
+  .pd-search__field input {
+    height: 48px;
+    padding: 0 12px 0 20px;
+    font-size: 0.9375rem;
+  }
+
+  .pd-search__btn img {
+    width: 22px;
+    height: 22px;
   }
 
   .chip-list {
@@ -7839,6 +7910,32 @@ html.kbd-nav .pd-toc__list a:focus-visible {
   height: 330px;
 }
 
+/* 그래프 두 개 나란히 (모바일에서는 위아래) */
+.pd-data__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pd-data__card .pd-data__pair img {
+  height: auto;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 768px) {
+  .pd-data__pair {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* 가로로 긴 도식(메커니즘 등) : 고정 높이 대신 원본 비율 그대로 */
+.pd-data__card--fit > img,
+.pd-data__card--fit > picture > img {
+  height: auto;
+  aspect-ratio: auto;
+}
+
 /* ----- 도식 + 설명 보조 (기존 pd-release) : 도표 · 분자식은 잘리지 않게 ----- */
 .pd-release--contain .pd-release__img {
   display: flex;
@@ -8581,6 +8678,21 @@ a.pd-lineup__item:hover {
     font-size: .8125rem;
   }
 
+  /* 사진 3장 비교 : 모바일에서는 세로로 쌓고 화살표는 아래 방향 */
+  .pd-ba--3 {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pd-ba--3 .pd-ba__item {
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .pd-ba--3 .pd-ba__arrow i {
+    transform: rotate(90deg);
+  }
+
   .pd-flow li {
     padding: 20px;
     border-radius: 18px;
@@ -8669,5 +8781,365 @@ a.pd-lineup__item:hover {
 
   .pd-ref__cat {
     font-size: .9375rem;
+  }
+}
+
+
+/* =========================================================
+   원료 상세 · 기타 데이터 : 핵심 효능(Key Benefits) · 추천 제형(Recommended Applications)
+   - 아이콘 : img/sub/product/detail/{원료}/icons/*.svg (카탈로그 PDF 아이콘 색감 그대로)
+========================================================= */
+
+.pd-benefit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pd-benefit__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 20px 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.pd-benefit__icon,
+.pd-app__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-benefit__icon {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 8px;
+}
+
+.pd-benefit__icon img {
+  width: 84px;
+  height: 84px;
+}
+
+.pd-benefit__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.pd-benefit__desc {
+  font-size: .9375rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.pd-app {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pd-app__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 22px 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.pd-app__icon {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 10px;
+}
+
+.pd-app__icon img {
+  width: 68px;
+  height: 68px;
+}
+
+.pd-app__name {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+@media (max-width: 1200px) {
+  .pd-benefit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pd-app {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .pd-benefit {
+    gap: 12px;
+  }
+
+  .pd-benefit__item {
+    padding: 20px 14px;
+    border-radius: 18px;
+  }
+
+  .pd-benefit__icon,
+  .pd-benefit__icon img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .pd-benefit__name {
+    font-size: 1rem;
+  }
+
+  .pd-benefit__desc {
+    font-size: .875rem;
+  }
+
+  .pd-app {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pd-app__icon,
+  .pd-app__icon img {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+
+/* =========================================================
+   원료 상세 · 기타 데이터 : 작용 메커니즘 도식 (카탈로그 PDF 도식을 HTML 로 재구성)
+   - 글자 · 상자 · 화살표는 HTML/CSS(선명), 그림만 이미지 : img/sub/product/detail/{원료}/mech/
+========================================================= */
+
+.pd-mech {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 8px;
+  border-radius: 16px;
+  background: #fbfbfc;
+}
+
+.pd-mech__cell {
+  flex: 0 0 19%;
+}
+
+.pd-mech__cell img,
+.pd-mech__step img {
+  /* 잘라낸 그림 가장자리를 배경에 자연스럽게 녹임 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.pd-mech__cell img {
+  width: 100%;
+  height: auto;
+}
+
+.pd-mech__steps {
+  display: flex;
+  flex: 1;
+  gap: 22px;
+  min-width: 0;
+}
+
+.pd-mech__step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 8px 12px;
+  border: 1px solid #dfe6ef;
+  border-radius: 12px;
+  background: #f1f5fb;
+  box-shadow: 0 2px 8px rgba(29, 58, 122, .06);
+  text-align: center;
+}
+
+.pd-mech__step--start {
+  flex: .8;
+  border-color: #f0dfbd;
+  background: #fef4e8;
+}
+
+.pd-mech__step--end {
+  background: #f9f9f9;
+}
+
+/* 단계 사이 화살표 */
+.pd-mech__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 58%;
+  right: -17px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid #1d3a7a;
+  transform: translateY(-50%);
+}
+
+.pd-mech__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
+  font-family: var(--font-en);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1d3a7a;
+}
+
+.pd-mech__step--start .pd-mech__name {
+  font-size: 1.125rem;
+  color: #b58a2a;
+}
+
+.pd-mech__step--end .pd-mech__name {
+  color: #333;
+}
+
+.pd-mech__name i {
+  margin-left: 4px;
+  font-size: 1.15em;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.pd-mech__step img {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .pd-mech__cell {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .pd-mech {
+    padding: 14px;
+  }
+
+  .pd-mech__steps {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .pd-mech__step,
+  .pd-mech__step--start {
+    flex: none;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 16px;
+  }
+
+  .pd-mech__step img {
+    width: 84px;
+  }
+
+  .pd-mech__name {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  /* 모바일 : 화살표 아래 방향 */
+  .pd-mech__step:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -19px;
+    left: 50%;
+    border-top: 10px solid #1d3a7a;
+    border-right: 7px solid transparent;
+    border-bottom: 0;
+    border-left: 7px solid transparent;
+    transform: translateX(-50%);
+  }
+}
+
+
+/* =========================================================
+   원료 상세 · 세라마이드 분자 구조 (카탈로그 "Ceramide Series Structure")
+   - 원료별 색 : PC-102 하늘 · PC-104 파랑 · PC-108 보라 (카탈로그 색 그대로)
+   - 구조식 : img/sub/product/detail/ceramide/structure-pc-*.svg
+========================================================= */
+
+.pd-struct {
+  --struct: #5fa9da;
+  overflow: hidden;
+  border: 1.5px solid var(--struct);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.pd-struct--pc104 {
+  --struct: #2d5be3;
+}
+
+.pd-struct--pc108 {
+  --struct: #6a5bd2;
+}
+
+.pd-struct__inci {
+  padding: 12px 22px;
+  background: var(--struct);
+  font-family: var(--font-en);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.pd-struct__img {
+  display: flex;
+  justify-content: center;
+  padding: 24px 22px;
+}
+
+.pd-struct__img img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .pd-struct {
+    border-radius: 14px;
+  }
+
+  .pd-struct__inci {
+    padding: 10px 16px;
+    font-size: .875rem;
+  }
+
+  .pd-struct__img {
+    padding: 16px 12px;
   }
 }

@@ -621,8 +621,28 @@
     const empty = wrap.querySelector(".ingredient-empty");
     const pager = wrap.querySelector("[data-pagination]");
     const pageSize = Number(wrap.dataset.pageSize) || cards.length;
+    const searchForm = wrap.querySelector("[data-search]");
+    const searchInput = wrap.querySelector("[data-search-input]");
+    const emptyText = empty ? empty.textContent : "";
     let matched = cards;
     let currentCat = "all";
+    let currentButton = null;
+    let keyword = "";
+
+    /* 검색어 비교용 : 대소문자·공백·하이픈 무시, 조합 중인 낱자(ㄱ, ㅏ 등)는 끝에서 제외 */
+    function normalize(text) {
+      return String(text || "")
+        .normalize("NFC")
+        .toLowerCase()
+        .replace(/[\s\-_·.]+/g, "")
+        .replace(/[ㄱ-ㆎ]+$/, "");
+    }
+
+    cards.forEach(function (card) {
+      const name = card.querySelector(".ingredient-card__name");
+
+      card.dataset.searchText = normalize((name ? name.textContent : "") + " " + card.dataset.cat + " " + (card.dataset.keywords || ""));
+    });
 
     /* 현재 분류·페이지를 주소(?cat=&page=)에 남기고, 상세 페이지의 '원료 목록으로'가 돌아올 주소로 저장 */
     function saveState(page) {
@@ -632,6 +652,12 @@
         params.delete("cat");
       } else {
         params.set("cat", currentCat);
+      }
+
+      if (searchInput && searchInput.value.trim()) {
+        params.set("q", searchInput.value.trim());
+      } else {
+        params.delete("q");
       }
 
       if (page > 1) {
@@ -685,6 +711,7 @@
       const value = button.dataset.filterBtn;
 
       currentCat = value;
+      currentButton = button;
 
       buttons.forEach(function (item) {
         const active = item === button;
@@ -695,7 +722,8 @@
 
       /* 분류별 노출 순서 : data-rank (없으면 마크업 순서), 전체는 마크업 순서 */
       matched = cards.filter(function (card) {
-        return value === "all" || card.dataset.cat === value;
+        return (value === "all" || card.dataset.cat === value)
+          && (!keyword || card.dataset.searchText.indexOf(keyword) > -1);
       });
 
       if (value !== "all") {
@@ -712,6 +740,7 @@
 
       if (empty) {
         empty.hidden = matched.length > 0;
+        empty.textContent = keyword ? "‘" + searchInput.value.trim() + "’에 맞는 원료가 없습니다." : emptyText;
       }
 
       showPage(page || 1);
@@ -722,6 +751,36 @@
         applyFilter(button);
       });
     });
+
+    /* 원료명 검색 : 한 글자 입력(한글은 글자 완성)마다 바로 목록을 거름 · Enter 는 첫 번째 결과 상세로 이동 */
+    function runSearch() {
+      const next = normalize(searchInput.value);
+
+      if (next === keyword) {
+        return;
+      }
+
+      keyword = next;
+      applyFilter(currentButton || buttons[0]);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", runSearch);
+      searchInput.addEventListener("compositionend", runSearch);
+    }
+
+    if (searchForm) {
+      searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        runSearch();
+
+        const first = keyword && matched[0] && matched[0].querySelector(".ingredient-card__btn");
+
+        if (first) {
+          window.location.href = first.href;
+        }
+      });
+    }
 
     /* 카드 어디를 눌러도 상세 페이지로 (Ctrl·Cmd·가운데 클릭은 새 탭) */
     function openCard(event) {
@@ -766,6 +825,11 @@
     const params = new URLSearchParams(window.location.search);
     const query = params.get("cat");
     const initialPage = Number(params.get("page")) || 1;
+
+    if (searchInput && params.get("q")) {
+      searchInput.value = params.get("q");
+      keyword = normalize(searchInput.value);
+    }
     const initialButton = (query && Array.from(buttons).find(function (button) {
       return button.dataset.filterBtn === query;
     }))
