@@ -1163,6 +1163,7 @@
 ========================================================= */
 .vs-values {
   padding: 60px 0 90px;
+  overflow-x: clip;
 }
 
 .vs-values .inner {
