@@ -78,6 +78,67 @@
 
   const ROOT_PREFIX = getRootPrefix();
 
+
+  /* =========================================================
+     언어 (KOR / ENG)
+     - 영문 페이지는 <html lang="en"> → 공통 조각도 영문(*-en.html) 사용
+       common/header.html → common/header-en.html (footer, sample-request 동일)
+     - 국문 pages/… ↔ 영문 en/… 은 같은 파일 이름 (메인만 main-ko ↔ main-en)
+     - 영문 페이지 생성 : node i18n/build-en.js
+  ========================================================= */
+
+  const IS_EN = document.documentElement.lang.indexOf("en") === 0;
+
+  function langFile(path) {
+    return IS_EN ? path.replace(/.html$/, "-en.html") : path;
+  }
+
+  /* 헤더 KOR / ENG : 지금 보고 있는 페이지의 다른 언어 페이지로 연결 */
+  function initLangSwitch() {
+    const links = document.querySelectorAll(".header__lang a[lang]");
+
+    if (!links.length) {
+      return;
+    }
+
+    const rootPath = ROOT_URL.pathname;
+    const pagePath = window.location.pathname;
+    const rel = pagePath.indexOf(rootPath) === 0 ? pagePath.slice(rootPath.length) : "";
+    let koPath = "pages/main-ko.html";
+    let enPath = "en/main-en.html";
+
+    if (rel.indexOf("pages/") === 0) {
+      koPath = rel;
+      enPath = "en/" + rel.slice(6).replace(/main-ko.html$/, "main-en.html");
+    } else if (rel.indexOf("en/") === 0) {
+      enPath = rel;
+      koPath = "pages/" + rel.slice(3).replace(/main-en.html$/, "main-ko.html");
+    }
+
+    /* 분류 · 검색어는 언어마다 값이 달라 빼고, 탭 등 나머지 주소 값은 유지 */
+    const params = new URLSearchParams(window.location.search);
+
+    ["cat", "q", "page"].forEach(function (key) {
+      params.delete(key);
+    });
+
+    const query = params.toString() ? "?" + params.toString() : "";
+
+    links.forEach(function (link) {
+      const en = link.getAttribute("lang") === "en";
+      const active = en === IS_EN;
+
+      link.setAttribute("href", ROOT_PREFIX + (en ? enPath : koPath) + query);
+      link.classList.toggle("is-active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
   function getRootURL(path) {
     return ROOT_PREFIX + path;
   }
@@ -284,8 +345,8 @@
 
         if (toggleText) {
           toggleText.textContent = isCollapsed
-            ? "펼치기"
-            : "접기";
+            ? (IS_EN ? "Expand" : "펼치기")
+            : (IS_EN ? "Collapse" : "접기");
         }
       }
     );
@@ -389,7 +450,7 @@
 
       await includeHTML(
         "#include-header",
-        "common/header.html"
+        langFile("common/header.html")
       );
 
       /* 퀵메뉴는 선택 영역 : 파일이 없어도 나머지 공통 영역은 계속 불러옴 */
@@ -404,7 +465,7 @@
 
       await includeHTML(
         "#include-footer",
-        "common/footer.html"
+        langFile("common/footer.html")
       );
 
 
@@ -417,9 +478,13 @@
 
         await includeHTML(
           "#include-sample-request",
-          "common/sample-request.html"
+          langFile("common/sample-request.html")
         );
       }
+
+
+      /* 헤더 KOR / ENG 주소 */
+      initLangSwitch();
 
 
       /* 퀵메뉴 HTML 생성 이후 실행 */

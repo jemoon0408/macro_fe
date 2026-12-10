@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Additives | MacroCare</title>
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../img/favicon/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../img/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+</head>
+
+<body>
+
+  <!-- 공통 HEADER -->
+  <div id="include-header"></div>
+
+  <main id="main-content" class="sub" tabindex="-1">
+
+    <!-- 원료 소개 -->
+    <section class="pd-visual">
+      <div class="inner">
+        <ol class="breadcrumb breadcrumb--gray">
+          <li><picture><source srcset="../../img/sub/ico-home-gray.webp" type="image/webp"><img src="../../img/sub/ico-home-gray.png" alt=""></picture>HOME</li>
+          <li>PRODUCT</li>
+          <li aria-current="page">Food Additives</li>
+        </ol>
+        <div class="pd-visual__body">
+          <div class="pd-visual__txt">
+            <p class="pd-visual__en">Product</p>
+            <h1 class="pd-visual__title">Food Additives</h1>
+            <p class="pd-visual__desc">Browse food additives with various functions at a glance<br>and check the characteristics and information of each ingredient.</p>
+          </div>
+          <div class="pd-visual__img"><picture><source srcset="../../img/sub/product/visual-food.webp" type="image/webp"><img src="../../img/sub/product/visual-food.png" alt=""></picture></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 원료 카테고리 -->
+    <nav class="sub-tab" aria-label="Ingredients menu">
+      <ul class="sub-tab__list">
+        <li><a href="cosmetic.html">Cosmetic Ingredients</a></li>
+        <li><a href="food.html" class="is-active" aria-current="page">Food Additives</a></li>
+      </ul>
+    </nav>
+
+    <!-- 원료 목록 -->
+    <section class="pd-list" id="pd-list" data-filter data-page-size="6">
+      <div class="inner">
+        <div class="pd-list__top">
+          <div class="sec-head">
+            <p class="sec-head__en">Find your ingredient</p>
+            <h2 class="sec-head__title">All food additives</h2>
+          </div>
+          <form class="pd-search" action="#" role="search" data-search>
+            <label class="pd-search__field">
+              <span class="sr-only">Search ingredient name</span>
+              <input type="search" name="q" placeholder="Enter an ingredient name" autocomplete="off" data-search-input>
+            </label>
+            <button type="submit" class="pd-search__btn"><picture><source srcset="../../img/sub/news/ico-search.webp" type="image/webp"><img src="../../img/sub/news/ico-search.png" alt="Search"></picture></button>
+          </form>
+        </div>
+
+        <ul class="chip-list chip-list--fill" aria-label="Browse by category">
+          <li><button type="button" class="chip is-active" data-filter-btn="all" aria-pressed="true">All</button></li>
+          <li><button type="button" class="chip" data-filter-btn="Stevia's natural sweetener" aria-pressed="false">Stevia's natural sweetener</button></li>
+          <li><button type="button" class="chip" data-filter-btn="licorice extract" aria-pressed="false">licorice extract</button></li>
+        </ul>
+
+        <ul class="ingredient-list">
+          <li class="ingredient-card" data-cat="Stevia's natural sweetener" style="--bg: url('../img/sub/product/list/stevilite.webp'); --bg-png: url('../img/sub/product/list/stevilite.png')">
+            <p class="ingredient-card__cat">Stevia's natural sweetener</p>
+            <h3 class="ingredient-card__name">SteviLite Prime</h3>
+            <a href="stevilite-prime.html" class="ingredient-card__btn">View details<i aria-hidden="true">↗</i><span class="sr-only">SteviLite Prime</span></a>
+          </li>
+          <li class="ingredient-card" data-cat="Stevia's natural sweetener" style="--bg: url('../img/sub/product/list/stevilite.webp'); --bg-png: url('../img/sub/product/list/stevilite.png')">
+            <p class="ingredient-card__cat">Stevia's natural sweetener</p>
+            <h3 class="ingredient-card__name">SteviLite 80G</h3>
+            <a href="stevilite-80g.html" class="ingredient-card__btn">View details<i aria-hidden="true">↗</i><span class="sr-only">SteviLite 80G</span></a>
+          </li>
+          <li class="ingredient-card" data-cat="Stevia's natural sweetener" style="--bg: url('../img/sub/product/list/stevilite-n.webp'); --bg-png: url('../img/sub/product/list/stevilite-n.png')">
+            <p class="ingredient-card__cat">Stevia's natural sweetener</p>
+            <h3 class="ingredient-card__name">SteviLite N</h3>
+            <a href="stevilite-n.html" class="ingredient-card__btn">View details<i aria-hidden="true">↗</i><span class="sr-only">SteviLite N</span></a>
+          </li>
+          <li class="ingredient-card" data-cat="licorice extract" style="--bg: url('../img/sub/product/list/licolite.webp'); --bg-png: url('../img/sub/product/list/licolite.png')">
+            <p class="ingredient-card__cat">licorice extract</p>
+            <h3 class="ingredient-card__name">LicoLite</h3>
+            <a href="licolite.html" class="ingredient-card__btn">View details<i aria-hidden="true">↗</i><span class="sr-only">LicoLite</span></a>
+          </li>
+        </ul>
+        <p class="ingredient-empty" hidden>There are no ingredients in this category.</p>
+
+        <nav class="pagination" aria-label="Page navigation" data-pagination>
+          <a href="#" class="pagination__arrow" aria-label="Previous page" data-page-prev>←</a>
+          <ol class="pagination__list"></ol>
+          <a href="#" class="pagination__arrow" aria-label="Next page" data-page-next>→</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 주요제품 -->
+    <section class="pd-feature">
+      <div class="inner">
+        <div class="sec-head">
+          <p class="sec-head__en">Ingredient highlights</p>
+          <h2 class="sec-head__title">Main Products</h2>
+        </div>
+
+        <div class="swiper pd-feature__swiper">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide feature-card" style="--bg: url('../img/sub/product/ingredient-01.webp'); --bg-png: url('../img/sub/product/ingredient-01.png')">
+              <span class="feature-card__badge">Cosmetic Ingredients</span>
+              <div class="feature-card__body">
+                <div>
+                  <h3 class="feature-card__name">V2G</h3>
+                  <p class="feature-card__desc">Whitening · Anti-wrinkle · Anti-oxidation</p>
+                </div>
+                <ul class="feature-card__links">
+                  <li><a href="http://www.macrocare.net/home/sub.php?menukey=73&amp;mod=view&amp;no=91&amp;cate=00000006" target="_blank" rel="noopener" title="Opens in a new window">View product<i aria-hidden="true">↗</i></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="swiper-slide feature-card" style="--bg: url('../img/sub/product/ingredient-02.webp'); --bg-png: url('../img/sub/product/ingredient-02.png')">
+              <span class="feature-card__badge">Cosmetic Ingredients</span>
+              <div class="feature-card__body">
+                <div>
+                  <h3 class="feature-card__name">Vitagen</h3>
+                  <p class="feature-card__desc">Improve wrinkle · Whitening effect</p>
+                </div>
+                <ul class="feature-card__links">
+                  <li><a href="http://www.macrocare.net/home/sub.php?menukey=73&amp;mod=view&amp;no=91&amp;cate=00000006" target="_blank" rel="noopener" title="Opens in a new window">View product<i aria-hidden="true">↗</i></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="swiper-slide feature-card" style="--bg: url('../img/sub/product/ingredient-03.webp'); --bg-png: url('../img/sub/product/ingredient-03.png')">
+              <span class="feature-card__badge">Cosmetic Ingredients</span>
+              <div class="feature-card__body">
+                <div>
+                  <h3 class="feature-card__name">Pseudo Ceramides</h3>
+                  <p class="feature-card__desc">Moisturizing effect · Protect skin</p>
+                </div>
+                <ul class="feature-card__links feature-card__links--en">
+                  <li><a href="http://www.macrocare.net/home/sub.php?menukey=73&amp;mod=view&amp;no=116&amp;cate=00000008" target="_blank" rel="noopener" title="Opens in a new window">Ceramide PC-102<i aria-hidden="true">↗</i></a></li>
+                  <li><a href="http://www.macrocare.net/home/sub.php?menukey=73&amp;mod=view&amp;no=114&amp;cate=00000008" target="_blank" rel="noopener" title="Opens in a new window">Ceramide PC-104<i aria-hidden="true">↗</i></a></li>
+                  <li><a href="http://www.macrocare.net/home/sub.php?menukey=73&amp;mod=view&amp;no=113&amp;cate=00000008" target="_blank" rel="noopener" title="Opens in a new window">Ceramide PC-108<i aria-hidden="true">↗</i></a></li>
+                  <li><a href="http://www.macrocare.net/home/sub.php?menukey=73&amp;mod=view&amp;no=112&amp;cate=00000008" target="_blank" rel="noopener" title="Opens in a new window">Ceramide LC-S-20<i aria-hidden="true">↗</i></a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pd-feature__nav">
+          <p class="pd-feature__count" aria-live="polite"><span data-current>01</span> — <span data-total>07</span></p>
+          <div class="pd-feature__btns">
+            <button type="button" class="circle-btn" data-prev aria-label="Previous product">←</button>
+            <button type="button" class="circle-btn" data-next aria-label="Next product">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 공통 FOOTER -->
+  <div id="include-footer"></div>
+
+  <script src="../../vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/sub.js" defer></script>
+</body>
+
+</html>

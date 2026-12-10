@@ -1,0 +1,129 @@
+<!-- 문의하기 레이어 : [data-sample-open] 버튼으로 열기 (main.js initSampleModal)
+     data-sample-open="sample" 로 열면 문의유형이 샘플요청으로 선택됨 -->
+<div class="sample-modal" hidden>
+  <div class="sample-modal__dim" data-sample-close></div>
+
+  <div class="sample-modal__layer" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title" tabindex="-1">
+    <div class="sample-modal__head">
+      <button type="button" class="sample-modal__close" data-sample-close aria-label="Close contact form"></button>
+    </div>
+
+    <div class="sample-modal__body">
+      <form class="sample-form" action="#" method="post" enctype="multipart/form-data" novalidate>
+        <h2 class="sample-form__title" id="sample-modal-title">Contact Us</h2>
+
+        <div class="sample-form__fields">
+          <div class="sample-form__field sample-form__field--full">
+            <p class="sample-form__label is-required" id="sr-type-label">Inquiry type <b aria-hidden="true">*</b></p>
+            <div class="c-select sample-form__select" data-select>
+              <select id="sr-type" name="type" aria-label="Inquiry type">
+                <option value="general" selected>General inquiry</option>
+                <option value="sample">Sample request</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sample-form__field">
+            <label class="sample-form__label is-required" for="sr-company">Company Name <b aria-hidden="true">*</b></label>
+            <input type="text" id="sr-company" name="company" class="sample-form__input" required autocomplete="organization">
+          </div>
+
+          <div class="sample-form__field">
+            <label class="sample-form__label is-required" for="sr-name">Contact Name <b aria-hidden="true">*</b></label>
+            <input type="text" id="sr-name" name="name" class="sample-form__input" required autocomplete="name">
+          </div>
+
+          <div class="sample-form__field">
+            <label class="sample-form__label is-required" for="sr-mobile">Mobile <b aria-hidden="true">*</b></label>
+            <input type="tel" id="sr-mobile" name="mobile" class="sample-form__input" required autocomplete="tel">
+          </div>
+
+          <div class="sample-form__field">
+            <label class="sample-form__label is-required" for="sr-email">E-Mail <b aria-hidden="true">*</b></label>
+            <input type="email" id="sr-email" name="email" class="sample-form__input" required autocomplete="email">
+          </div>
+
+          <div class="sample-form__field sample-form__field--full" data-inquiry-sample hidden>
+            <label class="sample-form__label" for="sr-material">Requested ingredient</label>
+            <input type="text" id="sr-material" name="material" class="sample-form__input" placeholder="Enter the ingredient you want.">
+          </div>
+
+          <div class="sample-form__field" data-inquiry-sample hidden>
+            <label class="sample-form__label" for="sr-quantity">Quantity</label>
+            <input type="text" id="sr-quantity" name="quantity" class="sample-form__input">
+          </div>
+
+          <div class="sample-form__field" data-inquiry-sample hidden>
+            <label class="sample-form__label" for="sr-purpose">Purpose of use</label>
+            <input type="text" id="sr-purpose" name="purpose" class="sample-form__input">
+          </div>
+
+          <div class="sample-form__field sample-form__field--full" data-inquiry-sample hidden>
+            <label class="sample-form__label" for="sr-address">Shipping address</label>
+            <input type="text" id="sr-address" name="address" class="sample-form__input" autocomplete="street-address" placeholder="Enter your address.">
+          </div>
+
+          <div class="sample-form__field sample-form__field--full">
+            <label class="sample-form__label is-required" for="sr-message">Inquiry <b aria-hidden="true">*</b></label>
+            <textarea id="sr-message" name="message" class="sample-form__input sample-form__textarea" required></textarea>
+          </div>
+
+          <div class="sample-form__field sample-form__field--full">
+            <label class="sample-form__label" for="sr-file">Attachments</label>
+            <div class="sample-form__file">
+              <input type="file" id="sr-file" name="file" class="sample-form__file-input">
+              <span class="sample-form__file-name" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-form__agree">
+          <div class="sample-privacy" tabindex="0" role="region" aria-labelledby="sample-privacy-title">
+            <h3 class="sample-privacy__title" id="sample-privacy-title">Personal information collection agreement</h3>
+
+            <div class="sample-privacy__item">
+              <h4 class="sample-privacy__label">Personal Information to be collected</h4>
+              <ul class="sample-privacy__list">
+                <li>Items to be collected : name, position, e-mail, group/company name, contact information, address, inquiries, etc.</li>
+                <li>Personal information collection method : Homepage (macro.coreit.co.kr)</li>
+              </ul>
+              <p class="sample-privacy__note">※ The company collects the following personal information for membership registration, consultation, Contact Us, service application, etc.</p>
+            </div>
+
+            <div class="sample-privacy__item">
+              <h4 class="sample-privacy__label">Purpose of collecting information</h4>
+              <ul class="sample-privacy__list">
+                <li>Answering customer’s inquiries and providing product information.</li>
+              </ul>
+              <p class="sample-privacy__note">※ We use collected information on the following purpose:</p>
+            </div>
+
+            <div class="sample-privacy__item">
+              <h4 class="sample-privacy__label">Retention and use period of personal information</h4>
+              <ul class="sample-privacy__list">
+                <li>Retained items : name, position, e-mail, group/company name, contact information, address, inquiries, etc.</li>
+                <li>Basis for retention : retained to verify content during the site operation period</li>
+                <li>Retention period : during the operation period of this site</li>
+              </ul>
+              <p class="sample-privacy__note">※ In principle, personal information is destroyed without delay once the purpose of collection and use has been achieved. However, the following information is retained for the period specified for the reasons below.</p>
+            </div>
+          </div>
+
+          <label class="sample-form__check">
+            <input type="checkbox" name="agree" required>
+            <span class="sample-form__check-box" aria-hidden="true"></span>
+            <span class="sample-form__check-txt">I agree to [Consent to Collect and Use of Personal Information] for customer inquiries.</span>
+          </label>
+        </div>
+
+        <p class="sample-form__msg" role="alert"></p>
+
+        <div class="sample-form__btns">
+          <button type="submit" class="sample-form__submit">
+            <span>Contact Us</span><i aria-hidden="true">→</i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

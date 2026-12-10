@@ -294,6 +294,11 @@ html.kbd-nav .sample-form__file:focus-within {
   color: var(--muted);
 }
 
+/* 영문 페이지 */
+html[lang="en"] .sample-form__file::after {
+  content: "Choose file";
+}
+
 .sample-form__file-input {
   position: absolute;
   inset: 0;

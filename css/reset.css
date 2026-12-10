@@ -220,3 +220,8 @@ html {
     font-size: 14px;
   }
 }
+
+/* 영문 전용 블록 : 국문 페이지에서는 숨김 (영문 페이지 생성 시 data-lang 속성이 빠져 보임 · i18n/build-en.js) */
+[data-lang="en"] {
+  display: none !important;
+}

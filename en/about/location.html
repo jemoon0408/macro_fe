@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directions | MacroCare</title>
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../img/favicon/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../img/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+</head>
+
+<body>
+
+  <!-- 공통 HEADER -->
+  <div id="include-header"></div>
+
+  <main id="main-content" class="sub" tabindex="-1">
+
+    <!-- 서브 비주얼 -->
+    <section class="sub-visual">
+      <div class="sub-visual__box">
+        <div class="sub-visual__inner">
+          <ol class="breadcrumb">
+            <li><picture><source srcset="../../img/sub/ico-home-white.webp" type="image/webp"><img src="../../img/sub/ico-home-white.png" alt=""></picture>HOME</li>
+            <li>INTRODUCTION</li>
+            <li aria-current="page"><strong>Directions</strong></li>
+          </ol>
+          <h1 class="sub-visual__title">Directions</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 서브 탭 -->
+    <nav class="sub-tab" aria-label="Introduction menu">
+      <ul class="sub-tab__list">
+        <li><a href="overview.html">Company Overview</a></li>
+        <li><a href="vision.html">Vision</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="patent.html">Patent · Certification · Award</a></li>
+        <li><a href="location.html" class="is-active" aria-current="page">Directions</a></li>
+      </ul>
+    </nav>
+
+    <div class="location" data-tabs>
+      <div class="inner">
+        <div class="pill-tab" role="tablist" aria-label="Select factory">
+          <button type="button" role="tab" id="tab-plant1" aria-controls="panel-plant1" aria-selected="true" class="is-active">1st Factory</button>
+          <button type="button" role="tab" id="tab-plant2" aria-controls="panel-plant2" aria-selected="false" tabindex="-1">2nd Factory</button>
+        </div>
+      </div>
+
+      <!-- 제1공장 -->
+      <section class="location__panel" id="panel-plant1" role="tabpanel" aria-labelledby="tab-plant1">
+        <div class="inner">
+          <div class="location__site">
+            <div class="sec-head">
+              <p class="sec-head__en">Ochang</p>
+              <h2 class="sec-head__title">Head Office &amp; 1st Factory</h2>
+            </div>
+
+            <div class="location__map">
+              <div class="location__map-img"><picture><source srcset="../../img/sub/location/map-01.webp" type="image/webp"><img src="../../img/sub/location/map-01.png" alt="Map of the Head Office &amp; 1st Factory"></picture></div>
+              <div class="location__addr">
+                <div>
+                  <p class="location__addr-label">ADDRESS</p>
+                  <address>32, Gakri- 1gil, Ochang-Eup, Cheongwon-Gu,<br>Cheongju-Si, Chungbuk-Do, South Korea</address>
+                  <p class="location__tel">TEL. 043-214-3656<br>FAX. 043-214-3658</p>
+                </div>
+                <a href="https://map.kakao.com/link/search/충청북도 청주시 청원구 오창읍 각리1길 32" target="_blank" rel="noopener" title="Opens in a new window" class="btn-direction">Get directions on the map<i aria-hidden="true">↗</i></a>
+              </div>
+            </div>
+
+            <ul class="photo-grid photo-grid--label">
+              <li><picture><source srcset="../../img/sub/about/facility-01.webp" type="image/webp"><img src="../../img/sub/about/facility-01.png" alt="Exterior of the Head Office &amp; 1st Factory"></picture><span>Exterior</span></li>
+              <li><picture><source srcset="../../img/sub/about/facility-02.webp" type="image/webp"><img src="../../img/sub/about/facility-02.png" alt="View of the Head Office &amp; 1st Factory"></picture><span>Overview</span></li>
+            </ul>
+          </div>
+
+          <div class="parking">
+            <div class="parking__txt">
+              <div>
+                <p class="parking__en">Parking Guide</p>
+                <h3 class="parking__title">Fac 1<br>Off-load Parking</h3>
+                <p class="parking__desc">Please check the parking lot and<br>factory entrance locations.</p>
+              </div>
+              <ol class="parking__list">
+                <li><span>01</span>MacroCare Main Gate Parking Lot</li>
+                <li><span>02</span>Ochang Off-load Parking Lot Entrance</li>
+                <li><span>03</span>MacroCare Rear Gate</li>
+              </ol>
+            </div>
+            <div class="parking__map"><picture><source srcset="../../img/sub/location/parking-01.webp" type="image/webp"><img src="../../img/sub/location/parking-01.png" alt="1st Factory off-load parking map: 1 MacroCare Main Gate Parking Lot, 2 Ochang Off-load Parking Lot Entrance, 3 MacroCare Rear Gate"></picture></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 제2공장 -->
+      <section class="location__panel" id="panel-plant2" role="tabpanel" aria-labelledby="tab-plant2" hidden>
+        <div class="inner">
+          <div class="location__site">
+            <div class="sec-head">
+              <p class="sec-head__en">Jeungpyeong</p>
+              <h2 class="sec-head__title">2nd Factory</h2>
+            </div>
+
+            <div class="location__map">
+              <div class="location__map-img"><picture><source srcset="../../img/sub/location/map-02.webp" type="image/webp"><img src="../../img/sub/location/map-02.png" alt="Map of the Jeungpyeong 2nd Factory"></picture></div>
+              <div class="location__addr">
+                <div>
+                  <p class="location__addr-label">ADDRESS</p>
+                  <address>239, Jeungpyeong2sandan-ro, Doan-myeon,<br>Jeungpyeong-gun, Chungcheongbuk-do, Republic of Korea</address>
+                  <p class="location__tel">TEL. 043-714-3755</p>
+                </div>
+                <a href="https://map.kakao.com/link/search/충청북도 증평군 도안면 증평2산단로 239" target="_blank" rel="noopener" title="Opens in a new window" class="btn-direction">Get directions on the map<i aria-hidden="true">↗</i></a>
+              </div>
+            </div>
+
+            <ul class="photo-grid photo-grid--label">
+              <li><picture><source srcset="../../img/sub/about/facility-03.webp" type="image/webp"><img src="../../img/sub/about/facility-03.png" alt="Exterior of the Jeungpyeong 2nd Factory"></picture><span>Exterior</span></li>
+              <li><picture><source srcset="../../img/sub/about/facility-04.webp" type="image/webp"><img src="../../img/sub/about/facility-04.png" alt="View of the Jeungpyeong 2nd Factory"></picture><span>Overview</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- 공통 FOOTER -->
+  <div id="include-footer"></div>
+
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/sub.js" defer></script>
+</body>
+
+</html>

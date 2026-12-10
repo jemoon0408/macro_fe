@@ -2102,3 +2102,45 @@
     overflow-x: auto;
   }
 }
+
+
+/* =========================================================
+   영문 페이지 : 메인 비주얼 문구
+   - 영어 문장이 국문보다 두 배 가까이 길어 PC(한 줄 고정)에서 이미지 밖으로 넘침
+   - 문구를 네 줄로 나누고(i18n/en.json) 글자 크기를 줄여 처음 보이는 이미지 안에 들어가게 함
+========================================================= */
+@media (min-width: 769px) {
+  html[lang="en"] .mv__heading {
+    gap: 4px;
+    font-size: clamp(1.5rem, 3.2vw, 3.875rem);
+    line-height: 1.15;
+  }
+
+  html[lang="en"] .mv__heading strong {
+    font-size: clamp(1.5rem, 3vw, 3.625rem);
+  }
+}
+
+@media (max-width: 768px) {
+  html[lang="en"] .mv__heading,
+  html[lang="en"] .mv__heading strong {
+    font-size: 1.3125rem;
+  }
+}
+
+/* 5대 기술 탭 : 넘치면 콘텐츠 영역 안에서 가로 스크롤 (화살표 · 흐림은 sub.css .hscroll) */
+.m-tech__tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m-tech__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .m-tech__tabs {
+    margin-right: 0;
+    padding-right: 0;
+  }
+}

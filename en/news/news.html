@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News | MacroCare</title>
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../img/favicon/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../img/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+</head>
+
+<body>
+
+  <!-- 공통 HEADER -->
+  <div id="include-header"></div>
+
+  <main id="main-content" class="sub" tabindex="-1">
+
+    <!-- 서브 비주얼 -->
+    <section class="sub-visual sub-visual--news">
+      <div class="sub-visual__box">
+        <div class="sub-visual__inner">
+          <ol class="breadcrumb">
+            <li><picture><source srcset="../../img/sub/ico-home-white.webp" type="image/webp"><img src="../../img/sub/ico-home-white.png" alt=""></picture>HOME</li>
+            <li>CONTACT US</li>
+            <li aria-current="page"><strong>News</strong></li>
+          </ol>
+          <h1 class="sub-visual__title">News</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 서브 탭 -->
+    <nav class="sub-tab" aria-label="News menu">
+      <ul class="sub-tab__list">
+        <li><a href="news.html" class="is-active" aria-current="page">News</a></li>
+        <li><a href="promotion.html">Promotion</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <section class="board">
+      <div class="inner">
+        <div class="board-top">
+          <form class="board-search" action="#" role="search">
+            <div class="c-select board-search__select" data-select>
+              <select name="type" aria-label="Search category">
+                <option value="all">All</option>
+                <option value="title">Title</option>
+                <option value="content">Content</option>
+              </select>
+            </div>
+            <label class="board-search__field">
+              <span class="sr-only">Search term</span>
+              <input type="search" name="keyword" placeholder="Search">
+            </label>
+            <button type="submit" class="board-search__btn"><picture><source srcset="../../img/sub/news/ico-search.webp" type="image/webp"><img src="../../img/sub/news/ico-search.png" alt="Search"></picture></button>
+          </form>
+          <p class="board-total">Total : <strong>13</strong></p>
+        </div>
+
+        <table class="board-list">
+          <caption class="sr-only">News list: No., Title, Author, Date, Views</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="board-list__num">No.</th>
+              <th scope="col" class="board-list__title">Title</th>
+              <th scope="col" class="board-list__writer">Author</th>
+              <th scope="col" class="board-list__date">Date</th>
+              <th scope="col" class="board-list__hit">Views</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="board-list__num">5</td>
+              <td class="board-list__title"><a href="#">Notice test</a></td>
+              <td class="board-list__writer">Administrator</td>
+              <td class="board-list__date">2026.10.23</td>
+              <td class="board-list__hit">826</td>
+            </tr>
+            <tr>
+              <td class="board-list__num">4</td>
+              <td class="board-list__title"><a href="#">Notice test</a></td>
+              <td class="board-list__writer">Administrator</td>
+              <td class="board-list__date">2020.12.14</td>
+              <td class="board-list__hit">302</td> 
+            </tr>
+            <tr>
+              <td class="board-list__num">3</td>
+              <td class="board-list__title"><a href="#">Notice test</a></td>
+              <td class="board-list__writer">Administrator</td>
+              <td class="board-list__date">2020.12.14</td>
+              <td class="board-list__hit">105</td>
+            </tr>
+            <tr>
+              <td class="board-list__num">2</td>
+              <td class="board-list__title"><a href="#">Notice test</a></td>
+              <td class="board-list__writer">Administrator</td>
+              <td class="board-list__date">2020.12.14</td>
+              <td class="board-list__hit">4521</td>
+            </tr>
+            <tr>
+              <td class="board-list__num">1</td>
+              <td class="board-list__title"><a href="#">Notice test</a></td>
+              <td class="board-list__writer">Administrator</td>
+              <td class="board-list__date">2020.12.14</td>
+              <td class="board-list__hit">25</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <nav class="pagination" aria-label="Page navigation">
+          <a href="#" class="pagination__arrow" aria-label="Previous page">←</a>
+          <ol class="pagination__list">
+            <li><a href="#" class="is-active" aria-current="page">1</a></li>
+            <li><a href="#">2</a></li>
+            <li><a href="#">3</a></li>
+            <li><a href="#">4</a></li>
+          </ol>
+          <a href="#" class="pagination__arrow" aria-label="Next page">→</a>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 공통 FOOTER -->
+  <div id="include-footer"></div>
+
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/sub.js" defer></script>
+</body>
+
+</html>

@@ -102,7 +102,10 @@
 
     if (menuBtn) {
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute("aria-label", open ? "전체 메뉴 닫기" : "전체 메뉴 열기");
+      /* 영문 페이지(html lang="en")는 영문 안내 */
+      const en = document.documentElement.lang.indexOf("en") === 0;
+
+      menuBtn.setAttribute("aria-label", open ? (en ? "Close full menu" : "전체 메뉴 닫기") : (en ? "Open full menu" : "전체 메뉴 열기"));
     }
 
     if (open) {

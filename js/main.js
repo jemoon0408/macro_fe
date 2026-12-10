@@ -340,6 +340,9 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
+      /* 영문 페이지(html lang="en")는 영문 안내 */
+      const isEn = document.documentElement.lang.indexOf("en") === 0;
+
       const invalid = Array.prototype.filter.call(form.querySelectorAll("[required]"), function (el) {
         const bad = !el.checkValidity();
 
@@ -351,11 +354,11 @@
         const target = invalid[0];
 
         if (target.type === "checkbox") {
-          msg.textContent = "개인정보 수집 및 이용에 동의해 주세요.";
+          msg.textContent = isEn ? "Please agree to the collection and use of personal information." : "개인정보 수집 및 이용에 동의해 주세요.";
         } else if (target.type === "email" && target.value) {
-          msg.textContent = "이메일 형식을 확인해 주세요.";
+          msg.textContent = isEn ? "Please check the e-mail format." : "이메일 형식을 확인해 주세요.";
         } else {
-          msg.textContent = "필수 항목(*)을 모두 입력해 주세요.";
+          msg.textContent = isEn ? "Please fill in all required fields (*)." : "필수 항목(*)을 모두 입력해 주세요.";
         }
 
         target.focus();
@@ -363,7 +366,9 @@
       }
 
       msg.textContent = "";
-      alert((typeSelect.value === "sample" ? "샘플 요청이" : "문의가") + " 접수되었습니다. 확인 후 담당자가 연락드리겠습니다.");
+      alert(isEn
+        ? "Your " + (typeSelect.value === "sample" ? "sample request" : "inquiry") + " has been received. Our representative will contact you after reviewing it."
+        : (typeSelect.value === "sample" ? "샘플 요청이" : "문의가") + " 접수되었습니다. 확인 후 담당자가 연락드리겠습니다.");
       form.reset();
       fileName.textContent = "";
       close();

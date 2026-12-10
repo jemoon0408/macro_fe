@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Overview | MacroCare</title>
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../img/favicon/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../img/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/common.css">
+</head>
+
+<body>
+
+  <!-- 공통 HEADER -->
+  <div id="include-header"></div>
+
+  <main id="main-content" class="sub" tabindex="-1">
+
+    <!-- 서브 비주얼 -->
+    <section class="sub-visual">
+      <div class="sub-visual__box">
+        <div class="sub-visual__inner">
+          <ol class="breadcrumb">
+            <li><picture><source srcset="../../img/sub/ico-home-white.webp" type="image/webp"><img src="../../img/sub/ico-home-white.png" alt=""></picture>HOME</li>
+            <li>INTRODUCTION</li>
+            <li aria-current="page"><strong>Company Overview</strong></li>
+          </ol>
+          <h1 class="sub-visual__title">Company Overview</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 서브 탭 -->
+    <nav class="sub-tab" aria-label="Introduction menu">
+      <ul class="sub-tab__list">
+        <li><a href="overview.html" class="is-active" aria-current="page">Company Overview</a></li>
+        <li><a href="vision.html">Vision</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="patent.html">Patent · Certification · Award</a></li>
+        <li><a href="location.html">Directions</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 기업 정체성 : 화면에 고정된 채 스크롤에 따라 사진 등장 → 슬로건 채움 (sub.js : initIdentity) / 소개 문구는 아래에 고정 -->
+    <section class="ov-identity">
+      <div class="ov-identity__stage">
+        <div class="ov-identity__wrap">
+          <div class="ov-identity__visual">
+            <div class="ov-identity__slogan">
+              <p class="ov-identity__en">Global Leader for Beauty and Health</p>
+              <h2 class="ov-identity__title">
+                <span class="ov-identity__fill">World leading company in high quality cosmetics, medicine, and raw material production for food<br><strong>MacroCare</strong></span>
+              </h2>
+            </div>
+            <ul class="ov-identity__photos">
+              <li class="ov-identity__photo ov-identity__photo--01"><picture><source srcset="../../img/sub/about/identity-01.webp" type="image/webp"><img src="../../img/sub/about/identity-01.png" alt=""></picture></li>
+              <li class="ov-identity__photo ov-identity__photo--02"><picture><source srcset="../../img/sub/about/identity-02.webp" type="image/webp"><img src="../../img/sub/about/identity-02.png" alt=""></picture></li>
+              <li class="ov-identity__photo ov-identity__photo--03"><picture><source srcset="../../img/sub/about/identity-03.webp" type="image/webp"><img src="../../img/sub/about/identity-03.png" alt=""></picture></li>
+              <li class="ov-identity__photo ov-identity__photo--04"><picture><source srcset="../../img/sub/about/identity-04.webp" type="image/webp"><img src="../../img/sub/about/identity-04.png" alt=""></picture></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="inner">
+        <ul class="ov-identity__list" data-reveal="items">
+          <li>
+            <span class="ov-identity__ico" aria-hidden="true"><svg viewBox="0 0 448 512" fill="none"><path d="M54.6 278.7L160 384 393.4 150.6" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <p>Macrocare has been established in 2002 and developed as leading company in high functional cosmetics, medicine, and resource production for food.</p>
+          </li>
+          <li>
+            <span class="ov-identity__ico" aria-hidden="true"><svg viewBox="0 0 448 512" fill="none"><path d="M54.6 278.7L160 384 393.4 150.6" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <p>In 2004, three production plant for bio, natural, and compound product and affiliated research institute has been built for active research, development, and product production.</p>
+          </li>
+          <li>
+            <span class="ov-identity__ico" aria-hidden="true"><svg viewBox="0 0 448 512" fill="none"><path d="M54.6 278.7L160 384 393.4 150.6" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <p>Our company possesses international standard certificate (ISO 9001, ISO 14001, FSSC 22000) and is qualified as global company since we were also selected as Environmental Management System, INNO-BIZ (Innovation business), and Excellent Venture Company (global sector) in 2016.</p>
+          </li>
+          <li>
+            <span class="ov-identity__ico" aria-hidden="true"><svg viewBox="0 0 448 512" fill="none"><path d="M54.6 278.7L160 384 393.4 150.6" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <p>To provide high quality raw materials by applying innovative technology and discovering new market, our executives and staff members are dedicating ourselves to grow our company and move forward.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 Company Facts -->
+    <section class="ov-facts">
+      <div class="inner">
+        <div class="sec-head" data-reveal>
+          <p class="sec-head__en">Company Facts</p>
+          <h2 class="sec-head__title">Company outline</h2>
+        </div>
+
+        <ul class="ov-facts__basic" data-reveal style="--d: 1">
+          <li class="ov-facts__card">
+            <picture><source srcset="../../img/sub/about/ico-calendar.webp" type="image/webp"><img src="../../img/sub/about/ico-calendar.png" alt="" class="ov-facts__icon"></picture>
+            <dl>
+              <dt>Established</dt>
+              <dd>2002. 4. 22</dd>
+            </dl>
+          </li>
+          <li class="ov-facts__card">
+            <picture><source srcset="../../img/sub/about/ico-ceo.webp" type="image/webp"><img src="../../img/sub/about/ico-ceo.png" alt="" class="ov-facts__icon"></picture>
+            <dl>
+              <dt>CEO</dt>
+              <dd>Sangrin, Lee</dd>
+            </dl>
+          </li>
+          <li class="ov-facts__card">
+            <picture><source srcset="../../img/sub/about/ico-box.webp" type="image/webp"><img src="../../img/sub/about/ico-box.png" alt="" class="ov-facts__icon"></picture>
+            <dl>
+              <dt>Item</dt>
+              <dd>Functional cosmetics and food additives, etc.</dd>
+            </dl>
+          </li>
+        </ul>
+
+        <ul class="ov-facts__client" data-reveal style="--d: 2">
+          <li class="ov-facts__card">
+            <h3><em>Cosmetic</em> section major clients</h3>
+            <p>L'Oreal, Estee Lauder, Amore Pacific Co., Ltd LG Household &amp; Healthcare Co., Ltd, etc.</p>
+          </li>
+          <li class="ov-facts__card">
+            <h3><em>Food</em> section major clients</h3>
+            <p>Dongsuh Food Co., Ltd, Dong-A Pharmaceutical Co., Ltd, Sempio Co, Ltd, Lotte Liquor, CJ CheilJedang, etc.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 Credentials -->
+    <section class="ov-cert">
+      <div class="inner">
+        <div class="sec-head">
+          <p class="sec-head__en">Credentials</p>
+          <h2 class="sec-head__title">Trust built on global standards</h2>
+        </div>
+      </div>
+
+      <div class="ov-cert__marquee">
+        <ul class="ov-cert__track">
+          <li class="ov-cert__item">
+            <div class="ov-cert__logo"><picture><source srcset="../../img/sub/about/cert-01.webp" type="image/webp"><img src="../../img/sub/about/cert-01.png" alt="EFfCI GMP" style="--w:212px"></picture></div>
+            <p>EFfCI GMP Certification</p>
+          </li>
+          <li class="ov-cert__item">
+            <div class="ov-cert__logo"><picture><source srcset="../../img/sub/about/cert-02.webp" type="image/webp"><img src="../../img/sub/about/cert-02.png" alt="ISO" style="--w:108px"></picture></div>
+            <p>ISO 9001, ISO 14001</p>
+          </li>
+          <li class="ov-cert__item">
+            <div class="ov-cert__logo"><picture><source srcset="../../img/sub/about/cert-03.webp" type="image/webp"><img src="../../img/sub/about/cert-03.png" alt="FSSC 22000" style="--w:326px"></picture></div>
+            <p>FSSC 22000</p>
+          </li>
+          <li class="ov-cert__item">
+            <div class="ov-cert__logo"><picture><source srcset="../../img/sub/about/cert-04.webp" type="image/webp"><img src="../../img/sub/about/cert-04.png" alt="INNOBIZ" style="--w:199px"></picture></div>
+            <p>INNO-BIZ (Innovative SME)</p>
+          </li>
+          <li class="ov-cert__item">
+            <div class="ov-cert__logo"><picture><source srcset="../../img/sub/about/cert-05.webp" type="image/webp"><img src="../../img/sub/about/cert-05.png" alt="Global Small Giant Company" style="--w:129px"></picture></div>
+            <p>Global Small Giant Company</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 Our Expertise -->
+    <section class="ov-expertise">
+      <div class="inner">
+        <div class="sec-head sec-head--white">
+          <p class="sec-head__en">Our Expertise</p>
+          <h2 class="sec-head__title">Finding possibilities<br>in technology,<br>completing them as ingredients.</h2>
+        </div>
+
+        <ul class="ov-expertise__list">
+          <li>
+            <picture><source srcset="../../img/sub/about/expertise-01.webp" type="image/webp"><img src="../../img/sub/about/expertise-01.png" alt="" class="ov-expertise__icon"></picture>
+            <div class="ov-expertise__txt">
+              <p class="ov-expertise__en">Research &amp; Development</p>
+              <h3>R&amp;D technology development</h3>
+              <p class="ov-expertise__desc">Inorganic synthesis · Organic synthesis · Macromolecule application technology · Fermentation technology · Functional natural resource · Transglycosylation technology · High purity purification technology · Bioconversion technology · Nanotechnology · Extracting technology etc.</p>
+            </div>
+          </li>
+          <li>
+            <picture><source srcset="../../img/sub/about/expertise-02.webp" type="image/webp"><img src="../../img/sub/about/expertise-02.png" alt="" class="ov-expertise__icon"></picture>
+            <div class="ov-expertise__txt">
+              <p class="ov-expertise__en">Cosmetic Ingredients</p>
+              <h3>Cosmetic Ingredients</h3>
+              <p class="ov-expertise__desc">Whitening · Moisturizing · Improve wrinkle · Anti-inflammation effect · Abirritant · Preservative etc.</p>
+            </div>
+          </li>
+          <li>
+            <picture><source srcset="../../img/sub/about/expertise-03.webp" type="image/webp"><img src="../../img/sub/about/expertise-03.png" alt="" class="ov-expertise__icon"></picture>
+            <div class="ov-expertise__txt">
+              <p class="ov-expertise__en">Food Ingredients</p>
+              <h3>Food Ingredients</h3>
+              <p class="ov-expertise__desc">Enzyme treated Stevia product · Rebaudioside A high purity product · Licorice Extract, etc.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 Production Facilities -->
+    <section class="ov-facility">
+      <div class="inner">
+        <div class="sec-head">
+          <p class="sec-head__en">Production Facilities</p>
+          <h2 class="sec-head__title">Research and production across two sites</h2>
+        </div>
+
+        <div class="ov-facility__list">
+          <article class="ov-facility__site">
+            <ul class="photo-grid">
+              <li><picture><source srcset="../../img/sub/about/facility-01.webp" type="image/webp"><img src="../../img/sub/about/facility-01.png" alt="Exterior of the Head Office &amp; 1st Factory"></picture></li>
+              <li><picture><source srcset="../../img/sub/about/facility-02.webp" type="image/webp"><img src="../../img/sub/about/facility-02.png" alt="View of the Head Office &amp; 1st Factory"></picture></li>
+            </ul>
+            <div class="ov-facility__info">
+              <div class="ov-facility__name">
+                <picture><source srcset="../../img/sub/ico-pin.webp" type="image/webp"><img src="../../img/sub/ico-pin.png" alt=""></picture>
+                <h3>Ochang · Head Office · 1st Factory</h3>
+                <p>(28126) 32, Gakri- 1gil, Ochang-Eup, Cheongwon-Gu, Cheongju-Si, Chungbuk-Do, South Korea</p>
+              </div>
+              <p class="ov-facility__area">3,300㎡</p>
+            </div>
+          </article>
+
+          <article class="ov-facility__site">
+            <ul class="photo-grid">
+              <li><picture><source srcset="../../img/sub/about/facility-03.webp" type="image/webp"><img src="../../img/sub/about/facility-03.png" alt="Exterior of the Jeungpyeong 2nd Factory"></picture></li>
+              <li><picture><source srcset="../../img/sub/about/facility-04.webp" type="image/webp"><img src="../../img/sub/about/facility-04.png" alt="View of the Jeungpyeong 2nd Factory"></picture></li>
+            </ul>
+            <div class="ov-facility__info">
+              <div class="ov-facility__name">
+                <picture><source srcset="../../img/sub/ico-pin.webp" type="image/webp"><img src="../../img/sub/ico-pin.png" alt=""></picture>
+                <h3>Jeungpyeong · 2nd Factory</h3>
+                <p>(27902) 239, Jeungpyeong2sandan-ro, Doan-myeon, Jeungpyeong-gun, Chungcheongbuk-do, Republic of Korea</p>
+              </div>
+              <p class="ov-facility__area">8,000㎡</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 공통 FOOTER -->
+  <div id="include-footer"></div>
+
+  <script src="../../vendor/gsap/gsap.min.js"></script>
+  <script src="../../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/sub.js" defer></script>
+</body>
+
+</html>

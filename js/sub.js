@@ -740,7 +740,11 @@
 
       if (empty) {
         empty.hidden = matched.length > 0;
-        empty.textContent = keyword ? "‘" + searchInput.value.trim() + "’에 맞는 원료가 없습니다." : emptyText;
+        empty.textContent = keyword
+          ? (document.documentElement.lang.indexOf("en") === 0
+            ? "No ingredients match ‘" + searchInput.value.trim() + "’."
+            : "‘" + searchInput.value.trim() + "’에 맞는 원료가 없습니다.")
+          : emptyText;
       }
 
       showPage(page || 1);
@@ -1095,6 +1099,66 @@
   }
 
 
+  /* =========================================================
+     가로 탭 화살표 : 탭이 콘텐츠 너비보다 길면(영문 번역 등)
+     - 목록은 콘텐츠 영역 안에서 잘리고 가로 스크롤
+     - 더 있는 쪽에만 화살표 버튼 + 흰색 흐림(fade) 표시, 누르면 한 화면씩 이동
+     - 넘치지 않으면 아무것도 표시하지 않음
+  ========================================================= */
+  function initScrollArrows() {
+    const lists = document.querySelectorAll(".sub-tab__list, .chip-list, .m-tech__tabs, .pd-toc__list");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    lists.forEach(function (list) {
+      const wrap = document.createElement("div");
+      wrap.className = "hscroll hscroll--" + list.classList[0];
+      list.parentNode.insertBefore(wrap, list);
+      wrap.appendChild(list);
+
+      function makeBtn(dir) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hscroll__btn hscroll__btn--" + dir;
+        /* 키보드 · 스크린리더는 탭 자체로 이동하므로 화살표는 마우스 · 터치용 */
+        btn.tabIndex = -1;
+        btn.setAttribute("aria-hidden", "true");
+        btn.innerHTML = '<span class="hscroll__ico"></span>';
+        btn.addEventListener("click", function () {
+          const step = Math.max(list.clientWidth * 0.7, 120);
+          list.scrollBy({ left: dir === "prev" ? -step : step, behavior: reduceMotion ? "auto" : "smooth" });
+        });
+        wrap.appendChild(btn);
+      }
+
+      makeBtn("prev");
+      makeBtn("next");
+
+      /* 흐림 색 = 탭 뒤 배경색 (배경이 없거나 그라데이션이면 흰색) */
+      for (let el = wrap.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+        const bg = getComputedStyle(el).backgroundColor;
+        if (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) {
+          wrap.style.setProperty("--hs-bg", bg);
+          break;
+        }
+      }
+
+      function update() {
+        const max = list.scrollWidth - list.clientWidth;
+        wrap.classList.toggle("can-prev", max > 1 && list.scrollLeft > 1);
+        wrap.classList.toggle("can-next", max > 1 && list.scrollLeft < max - 1);
+      }
+
+      list.addEventListener("scroll", update, { passive: true });
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(update).observe(list);
+      }
+      window.addEventListener("resize", update);
+      window.addEventListener("load", update);
+      update();
+    });
+  }
+
+
   /* ==========================================================
      원료 상세 : 적용 제품 예(.pd-ref) 커스텀 스크롤 막대
      모바일은 기본 스크롤바가 숨겨지므로 항상 보이는 막대를 붙임 · 드래그/클릭 이동
@@ -1212,6 +1276,7 @@
 
 
   initSubTab();
+  initScrollArrows();
   initReveal();
   initMission();
   initAccordion();

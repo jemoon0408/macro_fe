@@ -1741,9 +1741,13 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: 210px;
+  /* 기본 210px, 글자가 길면(영문 등) 한 줄을 유지한 채 가로로 늘어남 */
+  min-width: 210px;
+  max-width: 100%;
   height: 48px;
+  padding-inline: 28px;
   border-radius: 24px;
+  white-space: nowrap;
   background: var(--brand);
   font-size: 1rem;
   font-weight: 700;
@@ -2048,7 +2052,10 @@
   align-items: center;
   justify-content: center;
   gap: clamp(0.375rem, 0.8vw, 0.75rem);
-  width: clamp(6.75rem, 10vw, 9rem);
+  /* 기본 너비 유지, 글자가 길면(영문 등) 한 줄 그대로 가로로 늘어남 */
+  min-width: clamp(6.75rem, 10vw, 9rem);
+  padding-inline: clamp(0.75rem, 1.2vw, 1.125rem);
+  white-space: nowrap;
   height: clamp(2.25rem, 3.4vw, 2.75rem);
   margin-top: auto;
   border: 1px solid var(--brand);
@@ -2236,7 +2243,8 @@
 
 .feature-card__links {
   display: grid;
-  grid-template-columns: repeat(2, 166px);
+  /* 기본 166px, 글자가 길면(영문 등) 버튼이 한 줄 그대로 넓어짐 */
+  grid-template-columns: repeat(2, minmax(166px, max-content));
   gap: 8px;
 }
 
@@ -2246,9 +2254,11 @@
   justify-content: center;
   gap: 8px;
   height: 44px;
+  padding-inline: 16px;
   border-radius: 22px;
   background: var(--white);
   font-size: 0.85rem;
+  white-space: nowrap;
   line-height: 1.5;
   color: var(--brand);
   transition: background-color .2s, color .2s;
@@ -2634,7 +2644,9 @@
     flex: 0 0 auto;
   }
 
+  /* 가로 스크롤 목록 : 칩 너비 = 글자 너비 (긴 분류명도 잘리지 않음) */
   .chip {
+    width: auto;
     padding: 0 26px;
   }
 }
@@ -3389,6 +3401,7 @@
 
   .btn-direction {
     width: 100%;
+    min-width: 0;
     height: 44px;
     font-size: 0.9375rem;
   }
@@ -4327,8 +4340,14 @@
     content: "조회 ";
   }
 
+  /* 영문 페이지 */
+  html[lang="en"] .board-list td.board-list__hit::before {
+    content: "Views ";
+  }
+
   .promo-list {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr) : 긴 제목(말줄임)이 카드 칸을 화면 밖으로 밀어내지 않도록 */
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
@@ -4778,9 +4797,12 @@
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  width: 224px;
+  /* 기본 너비 유지, 글자가 길면(영문 등) 한 줄 그대로 가로로 늘어남 */
+  min-width: 224px;
   height: 46px;
+  padding-inline: 20px;
   border-radius: 23px;
+  white-space: nowrap;
   background: var(--white);
   font-size: 1rem;
   font-weight: 700;
@@ -5348,6 +5370,7 @@
   .pd-spec__btn {
     order: 1;
     width: 100%;
+    min-width: 0;
     height: 44px;
     border-radius: 22px;
     font-size: 0.8125rem;
@@ -6216,12 +6239,20 @@
 }
 
 .tc-lipo__diagram {
-  --u: calc(100cqw / 1197);
+  /* 1197 도식을 박스 너비의 약 90% 로 줄여 가운데 정렬 (아래 Liposome 원이 박스 밖으로 걸치지 않게 높이도 원 끝까지) */
+  --u: calc(100cqw / 1320);
   position: relative;
-  height: calc(512 * var(--u));
+  width: calc(1197 * var(--u));
+  height: calc(550 * var(--u));
+  margin-inline: auto;
 }
 
-.tc-lipo__diagram > * {
+.tc-lipo__diagram picture {
+  display: contents;
+}
+
+.tc-lipo__diagram > :where(:not(picture)),
+.tc-lipo__diagram > picture > :where(img) {
   position: absolute;
 }
 
@@ -6372,7 +6403,8 @@
   }
 }
 
-.js-reveal .tc-lipo__diagram > :not(.tc-lipo__arrow) {
+.js-reveal .tc-lipo__diagram > :not(picture),
+.js-reveal .tc-lipo__diagram > picture > :not(.tc-lipo__arrow) {
   opacity: 0;
 }
 
@@ -6413,7 +6445,8 @@
   animation: tc-step-draw .45s ease both;
 }
 
-.js-reveal .tc-lipo.is-revealed .tc-lipo__diagram > :not(.tc-lipo__arrow) {
+.js-reveal .tc-lipo.is-revealed .tc-lipo__diagram > :not(picture),
+.js-reveal .tc-lipo.is-revealed .tc-lipo__diagram > picture > :not(.tc-lipo__arrow) {
   animation: tc-step-grow .5s cubic-bezier(.2, .8, .3, 1.15) var(--t) both;
 }
 
@@ -7112,8 +7145,10 @@
 
   .tc-lipo__diagram {
     --u: calc(100cqw / 775);
+    width: auto;
+    margin-inline: 0;
     height: auto;
-    padding-top: calc(512 * var(--u));
+    padding-top: calc(550 * var(--u));
   }
 
   .tc-lipo__bubble p {
@@ -7333,6 +7368,7 @@
 /* 원료 목록으로 */
 .pd-back {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   align-self: center;
   gap: 8px;
@@ -7760,7 +7796,7 @@ html.kbd-nav .pd-toc__list a:focus-visible {
 .pd-spec--acc .pd-spec__btn {
   position: relative;
   z-index: 1;
-  width: 171px;
+  min-width: 171px;
 }
 
 .pd-spec__chev {
@@ -9141,5 +9177,224 @@ a.pd-lineup__item:hover {
 
   .pd-struct__img {
     padding: 16px 12px;
+  }
+}
+
+/* =========================================================
+   공통 : 가로 탭 화살표 (js/sub.js initScrollArrows)
+   - 탭 · 분류 칩이 콘텐츠 너비를 넘으면 영역 안에서 가로 스크롤
+   - 더 있는 쪽에만 화살표 + 흰색 흐림 표시
+========================================================= */
+.hscroll {
+  position: relative;
+  min-width: 0;
+}
+
+.hscroll__btn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  width: 96px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.hscroll__btn--prev {
+  left: 0;
+  justify-content: flex-start;
+  background: linear-gradient(90deg, var(--hs-bg, #fff) 35%, transparent);
+}
+
+.hscroll__btn--next {
+  right: 0;
+  justify-content: flex-end;
+  background: linear-gradient(270deg, var(--hs-bg, #fff) 35%, transparent);
+}
+
+.hscroll.can-prev .hscroll__btn--prev,
+.hscroll.can-next .hscroll__btn--next {
+  display: flex;
+}
+
+.hscroll__ico {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d6e2df;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(15, 42, 42, .12);
+  transition: border-color .2s;
+}
+
+.hscroll__ico::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-top: 3px solid var(--brand);
+  border-right: 3px solid var(--brand);
+  transform: translate(-65%, -50%) rotate(45deg);
+}
+
+.hscroll__btn--prev .hscroll__ico::before {
+  transform: translate(-35%, -50%) rotate(-135deg);
+}
+
+.hscroll__btn:hover .hscroll__ico {
+  border-color: var(--brand);
+}
+
+/* 서브 탭 : 콘텐츠 너비(1260)는 감싸는 상자가 맡음 */
+.hscroll--sub-tab__list {
+  width: calc(100% - 80px);
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.hscroll--sub-tab__list .sub-tab__list {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* 서브 탭 화살표 : 뒤 흐림 배경 없이 원형 버튼만 */
+.hscroll--sub-tab__list .hscroll__btn {
+  width: auto;
+  background: none;
+}
+
+/* 분류 칩 : 들어가면 같은 너비로 채우고, 넘치면 글자 너비 그대로 가로 스크롤 */
+.chip-list {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip-list::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-list li {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+
+.chip-list--fill li {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .chip-list li {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hscroll__btn {
+    width: 72px;
+  }
+
+  .hscroll__ico {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hscroll__ico::before {
+    width: 9px;
+    height: 9px;
+  }
+
+  .hscroll--sub-tab__list {
+    width: calc(100% - 40px);
+  }
+
+  .hscroll--sub-tab__list .sub-tab__list {
+    padding: 0;
+  }
+
+  /* 화면 끝까지 붙던 칩 목록도 콘텐츠 영역 안으로 */
+  .chip-list {
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* 원료 상세 '상세내용 바로가기' : PC 세로 목록은 그대로, 가로 탭(1024 이하)일 때만 화살표 */
+.hscroll--pd-toc__list {
+  width: 100%;
+}
+
+@media (min-width: 1025px) {
+  .hscroll--pd-toc__list .hscroll__btn {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   회사개요 슬로건 (영문) : 문장이 길어 사진과 겹치지 않게
+   사진 사이 빈 가운데 영역을 최대한 넓게 쓰고, 남는 글자만 다음 줄로
+   (폭 · 위치는 사진 최종 위치 기준으로 글줄과 사진이 16px 이상 떨어지는 값으로 측정해 정함)
+========================================================= */
+/* PC : 글줄 높이에서 왼쪽 사진(01) 끝과 오른쪽 사진(04) 시작 사이 */
+html[lang="en"] .ov-identity__slogan {
+  width: 760px;
+}
+
+/* 1200 이하 : 왼쪽 위 사진(01) 아래로 문구를 조금 내려 가운데 빈 영역을 넓게 */
+@media (max-width: 1200px) {
+  html[lang="en"] .ov-identity__slogan {
+    top: 90px;
+    width: min(560px, calc(100% - 40px));
+  }
+
+  html[lang="en"] .ov-identity__title {
+    font-size: 1.5rem;
+  }
+
+  html[lang="en"] .ov-identity__title strong {
+    font-size: 2.5rem;
+  }
+}
+
+/* 1000 이하 : 사진 사이 가운데 폭이 줄어 문구 폭도 줄임 */
+@media (max-width: 1000px) {
+  html[lang="en"] .ov-identity__slogan {
+    top: 60px;
+    width: 460px;
+  }
+}
+
+/* 900 이하 : 오른쪽 아래 사진(04)과 떨어지도록 조금 덜 내림 */
+@media (max-width: 900px) {
+  html[lang="en"] .ov-identity__slogan {
+    top: 36px;
+  }
+}
+
+/* 768 이하 : 고정 화면을 세로로 늘려 위 사진(01 · 03)과 아래 사진(02 · 04) 사이에 화면 폭 그대로 */
+@media (max-width: 768px) {
+  html[lang="en"] .ov-identity {
+    --wrap-h: min(100vh, 150vw);
+  }
+
+  html[lang="en"] .ov-identity__slogan {
+    top: 0;
+    width: calc(100% - 40px);
+  }
+
+  html[lang="en"] .ov-identity__title {
+    font-size: 1.125rem;
+  }
+
+  html[lang="en"] .ov-identity__title strong {
+    font-size: 2.125rem;
   }
 }
