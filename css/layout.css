@@ -247,6 +247,18 @@ main {
   color: var(--ink-deep);
 }
 
+/* KOR / ENG 호버 : 색 진하게 + 두껍게 (굵기 대신 글자 테두리로 두껍게 → 옆 글자 밀림 없음) */
+.header__lang a {
+  transition: color .2s, -webkit-text-stroke-color .2s;
+  -webkit-text-stroke: .6px transparent;
+}
+
+.header__lang a:hover,
+.header__lang a:focus-visible {
+  color: #000;
+  -webkit-text-stroke-color: #000;
+}
+
 .header__youtube {
   display: flex;
   gap: 20px;
