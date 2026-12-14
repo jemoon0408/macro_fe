@@ -145,6 +145,22 @@
 
 
   /* =========================================================
+     캐시 버전 : include.js 주소의 ?v= 값을 여기서 불러오는 파일에도 붙임
+     (header.js · main.js · 공통 조각 HTML) — 값 갱신 : node tools/version.js
+  ========================================================= */
+
+  const ASSET_VERSION = includeScript
+    ? new URL(includeScript.src).searchParams.get("v")
+    : null;
+
+  function withVersion(url) {
+    return ASSET_VERSION
+      ? url + (url.indexOf("?") === -1 ? "?" : "&") + "v=" + encodeURIComponent(ASSET_VERSION)
+      : url;
+  }
+
+
+  /* =========================================================
      상대경로 여부 확인
   ========================================================= */
 
@@ -284,7 +300,7 @@
 
     const url = getRootURL(path);
 
-    const response = await fetch(url);
+    const response = await fetch(withVersion(url));
 
     if (!response.ok) {
       throw new Error(
@@ -419,16 +435,16 @@
   function loadCommonScript() {
     const headerScript = document.createElement("script");
 
-    headerScript.src = getRootURL(
+    headerScript.src = withVersion(getRootURL(
       "js/header.js"
-    );
+    ));
 
     headerScript.onload = function () {
       const mainScript = document.createElement("script");
 
-      mainScript.src = getRootURL(
+      mainScript.src = withVersion(getRootURL(
         "js/main.js"
-      );
+      ));
 
       document.body.appendChild(
         mainScript
